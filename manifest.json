@@ -1,7 +1,7 @@
 {
   "name": "Ma météo",
   "short_name": "Ma météo",
-  "description": "Cockpit météo haute montagne personnalisé pour les randonneurs grenoblois (AROME 1.3km, ECMWF, ROMMA, BERA).",
+  "description": "Cockpit météo haute montagne personnalisé pour les randonneurs grenoblois (AROME 1.3km, ECMWF, ROMMA).",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0a0f18",

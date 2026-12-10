@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Ma météo</title>
-  <meta name="description" content="Dashboard météo par onglets : Météociel, AROME 1.3km, ECMWF/Yr.no, capteurs ROMMA et BERA Météo-France.">
+  <meta name="description" content="Dashboard météo par onglets : Météociel, AROME 1.3km, ECMWF/Yr.no et capteurs ROMMA.">
   <meta name="theme-color" content="#000000">
   <link rel="manifest" href="manifest.json?v=8.79">
   <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
   <link rel="preconnect" href="https://webservice.meteofrance.com" crossorigin>
   <link rel="preconnect" href="https://api.met.no" crossorigin>
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
-  <link rel="stylesheet" href="style.css?v=9.02">
-  <link rel="stylesheet" href="tabs.css?v=9.02">
+  <link rel="stylesheet" href="style.css?v=9.03">
+  <link rel="stylesheet" href="tabs.css?v=9.03">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=8.79">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=8.79">
   <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=8.79">
@@ -59,10 +59,6 @@
         <button type="button" class="tab-nav-btn" data-tab="meteoblue" aria-selected="false" title="Double-clic : ouvrir le site officiel • Appui long : réorganiser les onglets">
           <img src="icon-meteoblue.png" class="tab-icon-img" alt="Météoblue" draggable="false">
           <span>Météoblue</span>
-        </button>
-        <button type="button" class="tab-nav-btn" data-tab="safety" aria-selected="false" title="Double-clic : ouvrir le site officiel • Appui long : réorganiser les onglets">
-          <img src="icon-bera.png" class="tab-icon-img" alt="Sécurité & BERA" draggable="false">
-          <span>Sécurité & BERA</span>
         </button>
         <button type="button" class="tab-nav-btn" data-tab="webcams" id="webcamsTabBtn" aria-selected="false" title="Double-clic : ouvrir le site officiel • Appui long : réorganiser les onglets">
           <img src="icon-webcam.png" class="tab-icon-img" alt="Webcams" draggable="false">
@@ -436,68 +432,7 @@
         </div>
       </section>
 
-      <!-- ONGLET 6 : SÉCURITÉ & BERA -->
-      <section class="module-section card" id="safetySection">
-        <div class="section-header accordion-header" id="safetyAccordionHeader" role="button" tabindex="0" aria-label="Sécurité & BERA" aria-expanded="true">
-          <div class="section-title-wrap">
-            <span class="model-badge safety-badge">BERA</span>
-            <h3 class="section-title" style="margin: 0;">⚠️ Sécurité & Risque Avalanche</h3>
-          </div>
-        </div>
-        <div class="accordion-body">
-          <p class="section-desc">
-            Consultez impérativement le Bulletin d'Estimation du Risque d'Avalanche (BERA) en saison hivernale / printanière, émis chaque jour à 16h par Météo-France.
-          </p>
-
-          <div class="bera-cards-grid">
-            <div class="bera-card">
-              <div class="bera-header">
-                <h4>Belledonne</h4>
-                <span class="bera-dept">Isère / Savoie</span>
-              </div>
-              <p class="bera-note">Haut sommet 2977m • Risque plaques à vent & corniches sur les crêtes exposées.</p>
-              <a href="https://meteofrance.com/meteo-montagne/alpes-du-nord/enneigement/bulletin-avalanche/belledonne/" target="_blank" rel="noopener noreferrer" class="btn-bera">
-                <span>📄 BERA Belledonne Direct</span> ↗
-              </a>
-            </div>
-
-            <div class="bera-card">
-              <div class="bera-header">
-                <h4>Chartreuse</h4>
-                <span class="bera-dept">Isère / Savoie</span>
-              </div>
-              <p class="bera-note">Falaises calcaires & plateaux • Attention aux purges sous les barres rocheuses.</p>
-              <a href="https://meteofrance.com/meteo-montagne/alpes-du-nord/enneigement/bulletin-avalanche/chartreuse/" target="_blank" rel="noopener noreferrer" class="btn-bera">
-                <span>📄 BERA Chartreuse Direct</span> ↗
-              </a>
-            </div>
-
-            <div class="bera-card">
-              <div class="bera-header">
-                <h4>Vercors</h4>
-                <span class="bera-dept">Isère / Drôme</span>
-              </div>
-              <p class="bera-note">Hauts plateaux & Grand Veymont • Pente sous les pas (Pas de la Ville, Pas des Bachassons).</p>
-              <a href="https://meteofrance.com/meteo-montagne/alpes-du-nord/enneigement/bulletin-avalanche/vercors/" target="_blank" rel="noopener noreferrer" class="btn-bera">
-                <span>📄 BERA Vercors Direct</span> ↗
-              </a>
-            </div>
-
-            <div class="bera-card">
-              <div class="bera-header">
-                <h4>Oisans / Romanche</h4>
-                <span class="bera-dept">Isère / Hautes-Alpes</span>
-              </div>
-              <p class="bera-note">Haute montagne alpine > 3500m • Avalanches de fond, rimayes et séracs.</p>
-              <a href="https://meteofrance.com/meteo-montagne/alpes-du-nord/enneigement/bulletin-avalanche/oisans/" target="_blank" rel="noopener noreferrer" class="btn-bera">
-                <span>📄 BERA Oisans Direct</span> ↗
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ONGLET 7 : WEBCAMS (ISÈRE 38 / PUY-DE-DÔME 63 SELON LA VILLE ACTIVE) -->
+      <!-- ONGLET 6 : WEBCAMS (ISÈRE 38 / PUY-DE-DÔME 63 SELON LA VILLE ACTIVE) -->
       <section class="module-section card" id="webcamsSection">
         <div class="section-header accordion-header" id="webcamsAccordionHeader" role="button" tabindex="0" aria-label="Webcams" aria-expanded="true">
           <div class="section-title-wrap">
@@ -520,7 +455,7 @@
     </div>
   </main>
 
-  <script defer src="app.js?v=9.02"></script>
-  <script defer src="tabs.js?v=9.02"></script>
+  <script defer src="app.js?v=9.03"></script>
+  <script defer src="tabs.js?v=9.03"></script>
 </body>
 </html>

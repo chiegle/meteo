@@ -32,8 +32,6 @@
   --badge-ecmwf-text: #34d399;
   --badge-romma-bg: rgba(245, 158, 11, 0.15);
   --badge-romma-text: #fbbf24;
-  --badge-safety-bg: rgba(244, 63, 94, 0.15);
-  --badge-safety-text: #fb7185;
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -1502,12 +1500,6 @@ body.is-reordering-blocks .radar-map-view {
   border: 1px solid rgba(245, 158, 11, 0.3);
 }
 
-.safety-badge {
-  background: var(--badge-safety-bg);
-  color: var(--badge-safety-text);
-  border: 1px solid rgba(244, 63, 94, 0.3);
-}
-
 .section-title {
   font-size: 1.15rem;
   font-weight: 700;
@@ -2271,127 +2263,6 @@ body.oled-theme .mf-day-pill {
 .station-cam-btn:hover {
   color: var(--accent-cyan);
   border-color: var(--border-highlight);
-}
-
-/* ========================================================
-   BERA & SAFETY SECTION
-   ======================================================== */
-.bera-cards-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-@media (min-width: 640px) {
-  .bera-cards-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .bera-cards-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.bera-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-  transition: var(--transition-fast);
-}
-
-.bera-card:hover {
-  border-color: rgba(244, 63, 94, 0.4);
-  background: var(--bg-card-hover);
-}
-
-.bera-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.bera-header h4 {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.bera-dept {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-}
-
-.bera-note {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  line-height: 1.4;
-}
-
-.btn-bera {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
-  background: rgba(244, 63, 94, 0.12);
-  border: 1px solid rgba(244, 63, 94, 0.3);
-  color: #fb7185;
-  font-size: 0.78rem;
-  font-weight: 700;
-  transition: var(--transition-fast);
-}
-
-.btn-bera:hover {
-  background: rgba(244, 63, 94, 0.22);
-  border-color: #f43f5e;
-  box-shadow: 0 0 10px rgba(244, 63, 94, 0.2);
-}
-
-.safety-bottom-box {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  padding: 16px;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-}
-
-@media (min-width: 768px) {
-  .safety-bottom-box {
-    grid-template-columns: 1fr 1.2fr;
-  }
-}
-
-.rescue-title, .tips-title {
-  font-size: 0.92rem;
-  font-weight: 700;
-  margin-bottom: 10px;
-  color: var(--text-primary);
-}
-
-.rescue-list, .tips-list {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-left: 18px;
-}
-
-.rescue-list a {
-  color: #38bdf8;
-  font-weight: 700;
-  text-decoration: underline;
 }
 
 /* ========================================================

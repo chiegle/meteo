@@ -1,4 +1,4 @@
-const CACHE_NAME = 'meteo-grenoble-v9.02';
+const CACHE_NAME = 'meteo-grenoble-v9.03';
 const ASSETS = [
   './',
   './index.html',
@@ -21,7 +21,6 @@ const ASSETS = [
   './icon-meteofrance.png',
   './icon-romma.png',
   './icon-meteoblue.png',
-  './icon-bera.png',
   './icon-webcam.png',
   './manifest.json',
   './favicon.png',

@@ -63,17 +63,7 @@ Reproduction fidèle et intégrale des **3 composants plébiscités de Météoci
   - *Taillefer / Oisans* : Villard-Reymond 1688m, Séchilienne 550m, Glacier de la Meije 3200m.
 - Liens directs vers les relevés officiels 24h sur `romma.fr` et vers les webcams panoramiques haute résolution locales (Chamrousse Roundshot, Coeur de Chartreuse, Villard/Corrençon, Téléphérique de La Grave).
 
-### 5. Module Sécurité & Météo-France (BERA & Secours)
-- **Accès direct en 1 clic aux BERA (Bulletins d'Estimation du Risque d'Avalanche)** actualisés quotidiennement à 16h par Météo-France pour chaque massif (Belledonne, Chartreuse, Vercors, Oisans).
-- **Lien vers le bulletin départemental Météo-France Isère Montagne**.
-- **Numéros d'urgence vitaux pré-enregistrés** :
-  - PGHM Grenoble / Le Versoud : `04 76 77 57 70`
-  - Secours européens : `112`
-  - Urgence par SMS (zones blanches à faible réseau) : `114`
-  - SAMU 15 / Pompiers 18
-- **Les 4 réflexes du montagnard grenoblois** (horaires matinaux anti-orages, surveillance isotherme 0°C, trio DVA/Pelle/Sonde, contrôle balises ROMMA).
-
-### 6. Design & Ergonomie Alpine
+### 5. Design & Ergonomie Alpine
 - Interface **Alpine Pro** moderne avec thème sombre immersif (idéal pour les réveils à 5h du matin en refuge) et thème clair plein soleil.
 - **Cache intelligent (15 min)** en mémoire pour garantir un affichage instantané et éviter les surcharges d'API.
 - Support du deep linking par ancre URL (ex: `index.html#croix-belledonne`).

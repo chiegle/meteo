@@ -1,6 +1,6 @@
 /**
  * Météo Alpe Grenoble - Application Logic
- * Données : AROME 1.3km Météo-France via Open-Meteo, ECMWF/Yr.no, ROMMA & BERA
+ * Données : AROME 1.3km Météo-France via Open-Meteo, ECMWF/Yr.no & ROMMA
  */
 
 (function () {
@@ -12,22 +12,18 @@
   const MASSIFS = {
     belledonne: {
       name: "Belledonne",
-      beraUrl: "https://meteofrance.com/meteo-montagne/alpes-du-nord/enneigement/bulletin-avalanche/belledonne/",
       desc: "Massif cristallin réputé pour ses crêtes escarpées et ses départs skis/randos depuis Chamrousse ou Fond de France."
     },
     chartreuse: {
       name: "Chartreuse",
-      beraUrl: "https://meteofrance.com/meteo-montagne/alpes-du-nord/enneigement/bulletin-avalanche/chartreuse/",
       desc: "Citadelle calcaire surplombant Grenoble. Attention aux barres rocheuses et aux brouillards subits."
     },
     vercors: {
       name: "Vercors",
-      beraUrl: "https://meteofrance.com/meteo-montagne/alpes-du-nord/enneigement/bulletin-avalanche/vercors/",
       desc: "Grands plateaux calcaires et crêtes panoramiques dominant la vallée du Drac."
     },
     oisans: {
       name: "Taillefer / Oisans",
-      beraUrl: "https://meteofrance.com/meteo-montagne/alpes-du-nord/enneigement/bulletin-avalanche/oisans/",
       desc: "Haute montagne alpine et plateaux lacustres du Taillefer. Conditions sévères et vents forts fréquents."
     }
   };
@@ -2754,11 +2750,6 @@
               setTimeout(() => radarMap.invalidateSize(), 150);
             }
           }
-        },
-        {
-          sectionId: "safetySection",
-          headerId: "safetyAccordionHeader",
-          onExpand: null
         }
       ];
 

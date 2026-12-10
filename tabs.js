@@ -16,7 +16,6 @@
       arome: document.getElementById("aromeSection"),
       romma: document.getElementById("rommaSection"),
       meteoblue: document.getElementById("meteoblueSection"),
-      safety: document.getElementById("safetySection"),
       webcams: document.getElementById("webcamsSection")
     };
 
@@ -137,10 +136,8 @@
       meteoblue: "meteoblueExtLink",
       webcams: "webcamsExtLink"
     };
-    const SAFETY_URL = "https://meteofrance.com/meteo-montagne/alpes-du-nord";
 
     function getTabExternalUrl(tabKey) {
-      if (tabKey === "safety") return SAFETY_URL;
       if (tabKey === "arome") {
         const link = document.getElementById("meteofranceLink");
         if (link && link.href && link.href.includes("meteofrance.com")) {
