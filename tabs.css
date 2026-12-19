@@ -1128,15 +1128,27 @@ body.tabs-view {
   }
 
   /* YR.NO : centrer verticalement le bloc météogramme sur mobile */
-  .tabs-view .tabs-panels-container > #ecmwfSection.active-tab-panel {
-    display: flex !important;
-    flex-direction: column;
-    justify-content: center;
-    min-height: calc((100dvh - 82px - env(safe-area-inset-bottom, 0px)) / 0.93);
-    box-sizing: border-box;
-  }
-
   .tabs-view #ecmwfSection .yrno-meteogram-box {
     margin-top: 0;
+  }
+}
+
+/* YR.NO mobile (portrait) : aucun scroll vertical possible + centrage exact */
+@media (max-width: 700px) and (min-height: 500px) {
+  html.yrno-tab-active,
+  body.yrno-tab-active {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    min-height: 0 !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-y: none;
+  }
+
+  .tabs-view.yrno-tab-active .main-content {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+    justify-content: center;
+    box-sizing: border-box;
   }
 }
