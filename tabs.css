@@ -1133,10 +1133,11 @@ body.tabs-view {
   }
 }
 
-/* YR.NO mobile (portrait) : aucun scroll vertical possible + centrage exact */
+/* Onglets compacts mobile (portrait) : aucun scroll vertical possible + centrage exact
+   Seuils de hauteur adaptés au contenu réel pour éviter toute coupure sur petit écran. */
 @media (max-width: 700px) and (min-height: 500px) {
-  html.yrno-tab-active,
-  body.yrno-tab-active {
+  html[data-active-tab="ecmwf"],
+  body[data-active-tab="ecmwf"] {
     height: 100dvh !important;
     max-height: 100dvh !important;
     min-height: 0 !important;
@@ -1144,7 +1145,48 @@ body.tabs-view {
     overscroll-behavior-y: none;
   }
 
-  .tabs-view.yrno-tab-active .main-content {
+  .tabs-view[data-active-tab="ecmwf"] .main-content {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 700px) and (min-height: 580px) {
+  html[data-active-tab="romma"],
+  body[data-active-tab="romma"],
+  html[data-active-tab="meteoblue"],
+  body[data-active-tab="meteoblue"] {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    min-height: 0 !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-y: none;
+  }
+
+  .tabs-view[data-active-tab="romma"] .main-content,
+  .tabs-view[data-active-tab="meteoblue"] .main-content {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 700px) and (min-height: 700px) {
+  html[data-active-tab="arome"],
+  body[data-active-tab="arome"] {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    min-height: 0 !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-y: none;
+  }
+
+  .tabs-view[data-active-tab="arome"] .main-content {
     height: 100dvh !important;
     max-height: 100dvh !important;
     overflow: hidden !important;

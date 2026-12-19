@@ -68,9 +68,8 @@
     function switchTab(tabKey, userInitiated = false) {
       if (!panels[tabKey]) tabKey = "meteociel";
 
-      const isYrno = tabKey === "ecmwf";
-      document.documentElement.classList.toggle("yrno-tab-active", isYrno);
-      document.body.classList.toggle("yrno-tab-active", isYrno);
+      document.documentElement.dataset.activeTab = tabKey;
+      document.body.dataset.activeTab = tabKey;
 
       tabButtons = document.querySelectorAll(".tab-nav-btn");
 
