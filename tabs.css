@@ -1141,8 +1141,7 @@ body.tabs-view {
     height: 100dvh !important;
     max-height: 100dvh !important;
     min-height: 0 !important;
-    overflow-y: hidden !important;
-    overscroll-behavior-y: none;
+    overscroll-behavior-y: auto;
   }
 
   .tabs-view[data-active-tab="ecmwf"] .main-content {
@@ -1162,8 +1161,7 @@ body.tabs-view {
     height: 100dvh !important;
     max-height: 100dvh !important;
     min-height: 0 !important;
-    overflow-y: hidden !important;
-    overscroll-behavior-y: none;
+    overscroll-behavior-y: auto;
   }
 
   .tabs-view[data-active-tab="romma"] .main-content,
@@ -1182,8 +1180,7 @@ body.tabs-view {
     height: 100dvh !important;
     max-height: 100dvh !important;
     min-height: 0 !important;
-    overflow-y: hidden !important;
-    overscroll-behavior-y: none;
+    overscroll-behavior-y: auto;
   }
 
   .tabs-view[data-active-tab="arome"] .main-content {
