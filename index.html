@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://webservice.meteofrance.com" crossorigin>
   <link rel="preconnect" href="https://api.met.no" crossorigin>
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
-  <link rel="stylesheet" href="style.css?v=9.07">
-  <link rel="stylesheet" href="tabs.css?v=9.07">
+  <link rel="stylesheet" href="style.css?v=9.08">
+  <link rel="stylesheet" href="tabs.css?v=9.08">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=8.79">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=8.79">
   <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=8.79">
@@ -63,6 +63,10 @@
         <button type="button" class="tab-nav-btn" data-tab="webcams" id="webcamsTabBtn" aria-selected="false" title="Double-clic : ouvrir le site officiel • Appui long : réorganiser les onglets">
           <img src="icon-webcam.png" class="tab-icon-img" alt="Webcams" draggable="false">
           <span>Webcams</span>
+        </button>
+        <button type="button" class="tab-nav-btn" data-tab="parcours" id="parcoursTabBtn" aria-selected="false" title="Double-clic : ouvrir MétéoTrace • Appui long : réorganiser les onglets">
+          <img src="icon-meteotrace.svg" class="tab-icon-img" alt="Parcours" draggable="false">
+          <span>Parcours</span>
         </button>
       </nav>
 
@@ -452,10 +456,39 @@
         </div>
       </section>
 
+      <!-- ONGLET 7 : PARCOURS (MÉTÉOTRACE LOCAL PC) -->
+      <section class="module-section card" id="parcoursSection">
+        <div class="section-header accordion-header" id="parcoursAccordionHeader" role="button" tabindex="0" aria-label="Parcours Strava et GPX" aria-expanded="true">
+          <div class="section-title-wrap">
+            <h3 class="section-title" style="margin: 0;">⛰️ Parcours (Strava & GPX)</h3>
+          </div>
+          <div class="section-actions" style="display:flex;gap:8px;align-items:center;">
+            <button type="button" id="parcoursReloadBtn" class="ext-link-btn" style="cursor:pointer;" title="Recharger MétéoTrace">↻ Recharger</button>
+            <a id="parcoursExtLink" href="http://127.0.0.1:8765" target="_blank" rel="noopener noreferrer" class="ext-link-btn" title="Ouvrir MétéoTrace en plein écran">
+              <span>⛰️ Plein écran</span> ↗
+            </a>
+          </div>
+        </div>
+        <div class="accordion-body" style="padding-top: 10px;">
+          <div id="parcoursOfflineBox" class="parcours-offline-box" style="display:none;">
+            <p><strong>Serveur local MétéoTrace non démarré</strong></p>
+            <p class="parcours-offline-hint">Lance <code>C:\Users\romai\.gemini\antigravity\scratch\meteo-trace\start.bat</code> sur ton PC pour afficher tes parcours Strava & GPX ici.</p>
+            <button type="button" id="parcoursRetryBtn" class="parcours-retry-btn">↻ Réessayer la connexion</button>
+          </div>
+          <iframe
+            id="parcoursIframe"
+            class="parcours-iframe"
+            src="about:blank"
+            title="MétéoTrace — Parcours Strava & GPX"
+            style="display:none;">
+          </iframe>
+        </div>
+      </section>
+
     </div>
   </main>
 
-  <script defer src="app.js?v=9.07"></script>
-  <script defer src="tabs.js?v=9.07"></script>
+  <script defer src="app.js?v=9.08"></script>
+  <script defer src="tabs.js?v=9.08"></script>
 </body>
 </html>

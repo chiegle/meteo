@@ -16,8 +16,37 @@
       arome: document.getElementById("aromeSection"),
       romma: document.getElementById("rommaSection"),
       meteoblue: document.getElementById("meteoblueSection"),
-      webcams: document.getElementById("webcamsSection")
+      webcams: document.getElementById("webcamsSection"),
+      parcours: document.getElementById("parcoursSection")
     };
+
+    const METEOTRACE_URL = "http://127.0.0.1:8765";
+
+    async function checkAndLoadParcoursIframe(forceReload = false) {
+      const iframe = document.getElementById("parcoursIframe");
+      const offlineBox = document.getElementById("parcoursOfflineBox");
+      if (!iframe || !offlineBox) return;
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 2500);
+      try {
+        const resp = await fetch(`${METEOTRACE_URL}/api/health`, {
+          signal: controller.signal,
+          cache: "no-store"
+        });
+        clearTimeout(timer);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        offlineBox.style.display = "none";
+        iframe.style.display = "block";
+        if (forceReload || !iframe.src || iframe.src === "about:blank") {
+          iframe.src = METEOTRACE_URL;
+        }
+      } catch (_) {
+        clearTimeout(timer);
+        iframe.style.display = "none";
+        offlineBox.style.display = "flex";
+      }
+    }
 
     // 1. Restauration de l'ordre personnalisé des onglets
     function restoreTabsOrder() {
@@ -122,7 +151,9 @@
       } catch (_) {}
 
       // Rafraîchissement intelligent de l'onglet actif si sélectionné par l'utilisateur
-      if (userInitiated && typeof window.refreshActiveTab === "function") {
+      if (tabKey === "parcours") {
+        checkAndLoadParcoursIframe(false);
+      } else if (userInitiated && typeof window.refreshActiveTab === "function") {
         window.refreshActiveTab(false);
       }
     }
@@ -137,7 +168,8 @@
       arome: "meteofranceLink",
       romma: "rommaExtLink",
       meteoblue: "meteoblueExtLink",
-      webcams: "webcamsExtLink"
+      webcams: "webcamsExtLink",
+      parcours: "parcoursExtLink"
     };
 
     function getTabExternalUrl(tabKey) {
@@ -338,6 +370,15 @@
     }
 
     initTabInteractions();
+
+    const parcoursRetryBtn = document.getElementById("parcoursRetryBtn");
+    if (parcoursRetryBtn) {
+      parcoursRetryBtn.addEventListener("click", () => checkAndLoadParcoursIframe(true));
+    }
+    const parcoursReloadBtn = document.getElementById("parcoursReloadBtn");
+    if (parcoursReloadBtn) {
+      parcoursReloadBtn.addEventListener("click", () => checkAndLoadParcoursIframe(true));
+    }
 
     // Empêcher le clic sur les en-têtes d'accords dans la vue par onglet de replier le contenu
     document.querySelectorAll(".tabs-view .module-section .accordion-header").forEach(h => {

@@ -1191,3 +1191,54 @@ body.tabs-view {
     box-sizing: border-box;
   }
 }
+
+/* ========================================================
+   ONGLET PARCOURS (MétéoTrace local)
+   ======================================================== */
+.parcours-iframe {
+  width: 100%;
+  height: calc(100vh - 135px);
+  min-height: 760px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: #0b111b;
+  display: block;
+}
+
+.parcours-offline-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  min-height: 260px;
+  padding: 28px 20px;
+  border: 1px dashed var(--border-color);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.parcours-offline-box p {
+  margin: 0;
+}
+
+.parcours-offline-hint {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.parcours-retry-btn {
+  margin-top: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent-cyan);
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--accent-cyan);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.parcours-retry-btn:hover {
+  background: rgba(56, 189, 248, 0.28);
+}
