@@ -7,6 +7,8 @@
 
   const STORAGE_KEY = "meteo_active_tab_horizontal";
   const TABS_ORDER_KEY = "meteo_tabs_order_v2";
+  const mobileMediaQuery = window.matchMedia ? window.matchMedia("(max-width: 700px)") : null;
+  const isMobileViewport = () => Boolean(mobileMediaQuery && mobileMediaQuery.matches);
 
   document.addEventListener("DOMContentLoaded", () => {
     const tabsNav = document.getElementById("horizontalTabsNav") || document.querySelector(".horizontal-tabs-nav");
@@ -94,7 +96,9 @@
     }
 
     function switchTab(tabKey, userInitiated = false) {
-      if (!panels[tabKey]) tabKey = "meteociel";
+      if (!panels[tabKey] || (tabKey === "parcours" && isMobileViewport())) {
+        tabKey = "meteociel";
+      }
 
       document.documentElement.dataset.activeTab = tabKey;
       document.body.dataset.activeTab = tabKey;
@@ -312,7 +316,8 @@
       const list = overlay.querySelector(".tabs-reorder-list");
 
       function renderList(movedKey) {
-        const btns = Array.from(tabsNav.querySelectorAll(".tab-nav-btn"));
+        const btns = Array.from(tabsNav.querySelectorAll(".tab-nav-btn"))
+          .filter(btn => !(isMobileViewport() && btn.dataset.tab === "parcours"));
         list.innerHTML = "";
         btns.forEach((btn, idx) => {
           const img = btn.querySelector("img");
@@ -328,7 +333,8 @@
           li.querySelectorAll(".tabs-reorder-move").forEach(mv => {
             mv.addEventListener("click", () => {
               const dir = parseInt(mv.dataset.dir, 10);
-              const all = Array.from(tabsNav.querySelectorAll(".tab-nav-btn"));
+              const all = Array.from(tabsNav.querySelectorAll(".tab-nav-btn"))
+                .filter(b => !(isMobileViewport() && b.dataset.tab === "parcours"));
               const i = all.indexOf(btn);
               const j = i + dir;
               if (j < 0 || j >= all.length) return;
@@ -385,11 +391,21 @@
       }, true);
     });
 
+    if (mobileMediaQuery && typeof mobileMediaQuery.addEventListener === "function") {
+      mobileMediaQuery.addEventListener("change", (e) => {
+        if (e.matches && document.body.dataset.activeTab === "parcours") {
+          switchTab("meteociel", false);
+        }
+      });
+    }
+
     // Chargement de l'onglet par défaut (ou dernier mémorisé)
     let initialTab = "meteociel";
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved && panels[saved]) initialTab = saved;
+      if (saved && panels[saved] && !(saved === "parcours" && isMobileViewport())) {
+        initialTab = saved;
+      }
     } catch (_) {}
 
     switchTab(initialTab, false);
