@@ -14,16 +14,11 @@ body.tabs-view {
   top: 0;
   z-index: 48;
   background: rgba(0, 0, 0, 0.96);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-color);
   padding: 8px 12px;
   box-sizing: border-box;
 }
 
-[data-theme="light"] .tabs-nav-bar-wrap {
-  background: rgba(255, 255, 255, 0.95);
-}
 
 .horizontal-tabs-nav {
   display: flex;
@@ -282,9 +277,6 @@ body.tabs-view {
   box-sizing: border-box;
 }
 
-[data-theme="light"] .hero-search-inline-wrap .global-search-input-box {
-  background: rgba(0, 0, 0, 0.03);
-}
 
 .hero-search-inline-wrap .global-search-input-box:focus-within,
 .hero-search-inline-wrap .global-search-input-box.search-expanded {
@@ -296,10 +288,6 @@ body.tabs-view {
   box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
 }
 
-[data-theme="light"] .hero-search-inline-wrap .global-search-input-box:focus-within,
-[data-theme="light"] .hero-search-inline-wrap .global-search-input-box.search-expanded {
-  background: #ffffff;
-}
 
 .hero-search-inline-wrap .global-search-input {
   width: 100%;
@@ -496,21 +484,13 @@ body.tabs-view {
     right: 0 !important;
     width: 100% !important;
     z-index: 1000 !important;
-    background: rgba(0, 0, 0, 0.95) !important;
-    backdrop-filter: blur(20px) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
+    background: rgba(0, 0, 0, 0.96) !important;
     border-top: 1px solid var(--border-color) !important;
     border-bottom: none !important;
     padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) 10px !important;
     box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.85) !important;
     justify-content: flex-end;
     gap: 6px;
-  }
-
-  [data-theme="light"] .tabs-nav-bar-wrap {
-    background: rgba(255, 255, 255, 0.96) !important;
-    border-top: 1px solid rgba(0, 0, 0, 0.12) !important;
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1) !important;
   }
 
   .tab-nav-btn > span {
@@ -601,10 +581,6 @@ body.tabs-view {
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
   padding: 14px;
   color: var(--text-primary);
-}
-
-[data-theme="light"] .tabs-reorder-dialog {
-  background: #ffffff;
 }
 
 .tabs-reorder-header {
@@ -776,10 +752,6 @@ body.tabs-view {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-}
-
-[data-theme="light"] .webcam-card {
-  background: #ffffff;
 }
 
 .webcam-card-header {

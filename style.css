@@ -46,28 +46,6 @@
   --transition-normal: 0.28s ease;
 }
 
-[data-theme="light"] {
-  --bg-primary: #f0f4f9;
-  --bg-secondary: #ffffff;
-  --bg-card: rgba(255, 255, 255, 0.85);
-  --bg-card-hover: rgba(255, 255, 255, 0.98);
-  --bg-glass: rgba(255, 255, 255, 0.7);
-  --border-color: rgba(15, 23, 42, 0.08);
-  --border-highlight: rgba(2, 132, 199, 0.3);
-
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
-
-  --accent-cyan: #0284c7;
-  --accent-cyan-dark: #0369a1;
-  --accent-cyan-light: #38bdf8;
-
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.09);
-  --shadow-glow: 0 0 20px rgba(2, 132, 199, 0.12);
-}
-
 /* ========================================================
    RESET & BASE STYLES
    ======================================================== */
@@ -95,7 +73,6 @@ body {
   background-image: 
     radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.04) 0%, transparent 40%),
     radial-gradient(circle at 85% 60%, rgba(16, 185, 129, 0.03) 0%, transparent 50%);
-  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -122,8 +99,6 @@ button {
   border-bottom: 1px solid var(--border-color);
   padding: 10px 16px 10px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .global-search-container {
@@ -371,85 +346,12 @@ button {
   background: rgba(255, 255, 255, 0.03);
 }
 
-[data-theme="light"] .search-history-header {
-  background: rgba(15, 23, 42, 0.03);
-}
-
 /* ========================================================
    BARRE DES FAVORIS (MASQUÉE SOUS LA RECHERCHE SELON DEMANDE)
    Les favoris sont maintenant exclusivement accessibles dans le bouton étoile ⭐
    ======================================================== */
 .favorites-bar-row {
   display: none !important;
-}
-
-.favorites-chips-container {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-  scrollbar-width: none;
-  width: 100%;
-  min-width: 0;
-  flex: 1;
-}
-
-.favorites-chips-container::-webkit-scrollbar {
-  display: none;
-}
-
-/* Pastille Favori individuelle Draggable (Nom de la ville uniquement avec appui long) */
-.fav-chip {
-  display: inline-flex;
-  align-items: center;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-pill);
-  padding: 5px 12px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  cursor: pointer;
-  white-space: nowrap;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: pan-x;
-  transition: all var(--transition-fast);
-}
-
-.fav-chip:hover {
-  color: var(--text-primary);
-  border-color: var(--border-highlight);
-  transform: translateY(-1px);
-}
-
-.fav-chip.active {
-  background: rgba(56, 189, 248, 0.18);
-  border-color: var(--accent-cyan);
-  color: var(--accent-cyan);
-  box-shadow: 0 1px 6px rgba(56, 189, 248, 0.25);
-}
-
-.fav-chip-name {
-  pointer-events: none;
-}
-
-/* États Drag & Drop et Appui Long */
-.fav-chip.dragging,
-.fav-chip.is-reordering {
-  opacity: 0.65;
-  border-color: var(--accent-cyan) !important;
-  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4) !important;
-  transform: scale(1.05);
-  cursor: grabbing;
-}
-
-.fav-chip.drag-over {
-  border-color: #f59e0b;
-  background: rgba(245, 158, 11, 0.15);
-  transform: scale(1.06);
-  box-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
 }
 
 /* ========================================================
@@ -467,8 +369,6 @@ button {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
   z-index: 300;
   padding: 14px 16px;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   animation: fadeInDown 0.2s ease-out;
 }
 
@@ -654,8 +554,6 @@ button {
 
 .card {
   background: var(--bg-card);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: 12px;
@@ -680,10 +578,6 @@ button {
   background: linear-gradient(135deg, rgba(17, 26, 40, 0.85) 0%, rgba(24, 38, 59, 0.75) 100%);
   border: 1px solid rgba(56, 189, 248, 0.25);
   box-shadow: var(--shadow-md);
-}
-
-[data-theme="light"] .summit-hero {
-  background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
 }
 
 /* Bandeau compact en haut de Météo France */
@@ -886,62 +780,6 @@ button {
 .accordion-header:hover .section-title,
 .accordion-header:hover .hero-summit-name {
   color: var(--accent-cyan);
-}
-
-/* Bouton Burger / Poignée de déplacement vertical des blocs */
-.block-drag-handle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-sm);
-  background: rgba(148, 163, 184, 0.1);
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  line-height: 1;
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-  margin-right: 6px;
-  padding: 0;
-  flex-shrink: 0;
-  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
-}
-
-.block-drag-handle:hover {
-  background: rgba(56, 189, 248, 0.18);
-  border-color: rgba(56, 189, 248, 0.45);
-  color: var(--accent-cyan);
-}
-
-.block-drag-handle:active,
-.block-dragging .block-drag-handle {
-  cursor: grabbing;
-  background: var(--accent-cyan);
-  border-color: var(--accent-cyan);
-  color: #0b1320;
-  transform: scale(1.06);
-}
-
-.card.block-dragging {
-  border-color: var(--accent-cyan) !important;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(56, 189, 248, 0.35) !important;
-  opacity: 0.94;
-  z-index: 60;
-  position: relative;
-}
-
-body.is-reordering-blocks,
-body.is-reordering-blocks * {
-  user-select: none !important;
-  cursor: grabbing !important;
-}
-
-body.is-reordering-blocks iframe,
-body.is-reordering-blocks .radar-map-view {
-  pointer-events: none !important;
 }
 
 .accordion-header .accordion-arrow {
@@ -1227,11 +1065,6 @@ body.is-reordering-blocks .radar-map-view {
   pointer-events: none;
 }
 
-[data-theme="light"] .uv-gauge-pin {
-  border-color: #ffffff;
-  box-shadow: 0 0 5px rgba(0, 0, 0, 0.45);
-}
-
 .metric-card-uv .metric-sub {
   font-weight: 600;
   font-size: 0.73rem;
@@ -1246,8 +1079,6 @@ body.is-reordering-blocks .radar-map-view {
   width: 350px;
   max-width: calc(100vw - 32px);
   background: rgba(15, 23, 42, 0.97);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(56, 189, 248, 0.35);
   border-radius: var(--radius-md);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 1px rgba(255, 255, 255, 0.2);
@@ -1258,12 +1089,6 @@ body.is-reordering-blocks .radar-map-view {
   transform: translateY(-6px);
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
   pointer-events: none;
-}
-
-[data-theme="light"] .uv-tooltip-popover {
-  background: rgba(255, 255, 255, 0.98);
-  border-color: rgba(2, 132, 199, 0.35);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1407,10 +1232,6 @@ body.is-reordering-blocks .radar-map-view {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-color);
   transition: var(--transition-fast);
-}
-
-[data-theme="light"] .metric-card {
-  background: rgba(15, 23, 42, 0.02);
 }
 
 .metric-card:hover {
@@ -2054,218 +1875,6 @@ body.oled-theme .mf-day-pill {
 .line-gust { background: #f87171; }
 
 /* ========================================================
-   ECMWF 7-DAY FORECAST GRID
-   ======================================================== */
-.daily-forecast-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 12px;
-}
-
-.daily-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  padding: 14px 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 6px;
-  transition: var(--transition-fast);
-}
-
-.daily-card:hover {
-  border-color: var(--border-highlight);
-  background: var(--bg-card-hover);
-  transform: translateY(-2px);
-}
-
-.daily-day {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.daily-date {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-}
-
-.daily-icon {
-  font-size: 1.8rem;
-  margin: 4px 0;
-}
-
-.daily-temps {
-  display: flex;
-  gap: 8px;
-  align-items: baseline;
-}
-
-.temp-max {
-  font-size: 1rem;
-  font-weight: 800;
-  color: #f87171;
-}
-
-.temp-min {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #38bdf8;
-}
-
-.daily-precip-sum {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--accent-cyan);
-}
-
-.daily-wind-max {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-
-/* ========================================================
-   ROMMA LIVE STATIONS GRID
-   ======================================================== */
-.stations-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-
-@media (min-width: 640px) {
-  .stations-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .stations-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (min-width: 1400px) {
-  .stations-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.station-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-  transition: var(--transition-fast);
-}
-
-.station-card:hover {
-  border-color: var(--border-highlight);
-  background: var(--bg-card-hover);
-}
-
-.station-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.station-name {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.station-alt {
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  background: rgba(245, 158, 11, 0.15);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  white-space: nowrap;
-}
-
-.station-location {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.station-live-data {
-  background: rgba(255, 255, 255, 0.02);
-  border-radius: var(--radius-sm);
-  padding: 8px 10px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-}
-
-.station-data-item {
-  display: flex;
-  flex-direction: column;
-}
-
-.station-data-label {
-  font-size: 0.65rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-}
-
-.station-data-val {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.station-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 4px;
-}
-
-.station-btn {
-  flex: 1;
-  text-align: center;
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
-  background: rgba(245, 158, 11, 0.1);
-  border: 1px solid rgba(245, 158, 11, 0.25);
-  color: #fbbf24;
-  font-size: 0.75rem;
-  font-weight: 600;
-  transition: var(--transition-fast);
-}
-
-.station-btn:hover {
-  background: rgba(245, 158, 11, 0.2);
-  border-color: #fbbf24;
-}
-
-.station-cam-btn {
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  color: var(--text-secondary);
-  font-size: 0.75rem;
-  font-weight: 600;
-  transition: var(--transition-fast);
-}
-
-.station-cam-btn:hover {
-  color: var(--accent-cyan);
-  border-color: var(--border-highlight);
-}
-
-/* ========================================================
    FOOTER
    ======================================================== */
 .app-footer {
@@ -2464,40 +2073,6 @@ body.oled-theme .mf-day-pill {
   font-size: 0.82rem;
   font-weight: 800;
   color: #001f5c;
-}
-
-/* 2. Diagramme Précipitations (Format compact optimisé) */
-.precip-diagram-card {
-  background: #e3f5f4;
-  border: 1px solid #9fc3c8;
-  border-radius: 4px;
-  padding: 8px 10px;
-  display: flex;
-  flex-direction: column;
-}
-
-.precip-diagram-header {
-  margin-bottom: 4px;
-}
-
-.precip-diagram-title {
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: #001b5e;
-  text-align: center;
-  letter-spacing: 0.2px;
-}
-
-.precip-canvas-wrapper {
-  width: 100%;
-  height: 110px;
-  position: relative;
-}
-
-.precip-canvas-wrapper canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
 }
 
 /* 3. Grand Tableau Horaire Météociel (Conforme Screen 1 - Zéro scroll interne) */

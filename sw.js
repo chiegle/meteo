@@ -1,4 +1,4 @@
-const CACHE_NAME = 'meteo-grenoble-v9.08';
+const CACHE_NAME = 'meteo-grenoble-v9.09';
 const ASSETS = [
   './',
   './index.html',

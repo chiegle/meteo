@@ -87,11 +87,10 @@
       }
     }
 
-    function refreshComponents() {
+    function refreshComponents(tabKey) {
       if (typeof window.refreshMeteoComponents === "function") {
-        window.refreshMeteoComponents();
+        window.refreshMeteoComponents(tabKey);
       }
-      window.dispatchEvent(new Event("resize"));
     }
 
     function switchTab(tabKey, userInitiated = false) {
@@ -141,10 +140,8 @@
         }
       });
 
-      // Forcer le redimensionnement immédiat des graphiques et cartes interactives (Leaflet, Canvas)
-      refreshComponents();
-      setTimeout(refreshComponents, 80);
-      setTimeout(refreshComponents, 250);
+      // Rafraîchissement ciblé de l'onglet actif en une passe RAF
+      requestAnimationFrame(() => refreshComponents(tabKey));
 
       try {
         localStorage.setItem(STORAGE_KEY, tabKey);

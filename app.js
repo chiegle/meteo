@@ -7,207 +7,6 @@
   'use strict';
 
   // ========================================================
-  // CONFIGURATION DES MASSIFS, SOMMETS & STATIONS ROMMA
-  // ========================================================
-  const MASSIFS = {
-    belledonne: {
-      name: "Belledonne",
-      desc: "Massif cristallin réputé pour ses crêtes escarpées et ses départs skis/randos depuis Chamrousse ou Fond de France."
-    },
-    chartreuse: {
-      name: "Chartreuse",
-      desc: "Citadelle calcaire surplombant Grenoble. Attention aux barres rocheuses et aux brouillards subits."
-    },
-    vercors: {
-      name: "Vercors",
-      desc: "Grands plateaux calcaires et crêtes panoramiques dominant la vallée du Drac."
-    },
-    oisans: {
-      name: "Taillefer / Oisans",
-      desc: "Haute montagne alpine et plateaux lacustres du Taillefer. Conditions sévères et vents forts fréquents."
-    }
-  };
-
-
-  const ROMMA_STATIONS = [
-    // Belledonne
-    {
-      id: 72,
-      massif: "belledonne",
-      name: "Croix de Chamrousse",
-      alt: 2250,
-      location: "Crête sommitale Belledonne Sud",
-      rommaUrl: "https://www.romma.fr/station_24.php?id=72",
-      webcamUrl: "https://chamrousse.roundshot.com/",
-      defaultTemp: "2.5",
-      defaultGust: "35",
-      defaultWind: "20"
-    },
-    {
-      id: 3,
-      massif: "belledonne",
-      name: "Chamrousse 1800",
-      alt: 1800,
-      location: "Roche Béranger / Le Recoin",
-      rommaUrl: "https://www.romma.fr/station_24.php?id=3",
-      webcamUrl: "https://www.chamrousse.com/webcams.html",
-      defaultTemp: "5.2",
-      defaultGust: "22",
-      defaultWind: "12"
-    },
-    {
-      id: 33,
-      massif: "belledonne",
-      name: "La Ferrière",
-      alt: 1000,
-      location: "Fond-de-France • Haut Belledonne",
-      rommaUrl: "https://www.romma.fr/station_24.php?id=33",
-      webcamUrl: "https://www.septlaux.com/webcams/",
-      defaultTemp: "9.0",
-      defaultGust: "15",
-      defaultWind: "8"
-    },
-
-    // Chartreuse
-    {
-      id: 141,
-      massif: "chartreuse",
-      name: "St-Pierre de Chartreuse",
-      alt: 900,
-      location: "Cœur du massif • Pied Chamechaude",
-      rommaUrl: "https://www.romma.fr/station_24.php?id=141",
-      webcamUrl: "https://coeurdechartreuse.fr/webcams/",
-      defaultTemp: "9.4",
-      defaultGust: "14",
-      defaultWind: "6"
-    },
-    {
-      id: 58,
-      massif: "chartreuse",
-      name: "Le Sappey-en-Chartreuse",
-      alt: 925,
-      location: "Pied Sud Chamechaude",
-      rommaUrl: "https://www.romma.fr/station_24.php?id=58",
-      webcamUrl: "https://coeurdechartreuse.fr/webcams/",
-      defaultTemp: "9.1",
-      defaultGust: "12",
-      defaultWind: "5"
-    },
-    {
-      id: 113,
-      massif: "chartreuse",
-      name: "La Ruchère",
-      alt: 1150,
-      location: "Chartreuse Nord • Col du Fret",
-      rommaUrl: "https://www.romma.fr/station_24.php?id=113",
-      webcamUrl: "https://coeurdechartreuse.fr/webcams/",
-      defaultTemp: "7.8",
-      defaultGust: "18",
-      defaultWind: "9"
-    },
-    {
-      id: "cdp-cen",
-      massif: "chartreuse",
-      name: "Col de Porte (CEN)",
-      alt: 1325,
-      location: "Centre Études de la Neige • Météo-France",
-      rommaUrl: "https://www.romma.fr/carte_interactive.php",
-      webcamUrl: "https://meteo-chamrousse.com/col-de-porte/",
-      defaultTemp: "6.5",
-      defaultGust: "20",
-      defaultWind: "10"
-    },
-
-    // Vercors
-    {
-      id: 133,
-      massif: "vercors",
-      name: "Lans - Les Allières",
-      alt: 1449,
-      location: "Pied du Pic Saint-Michel",
-      rommaUrl: "https://www.romma.fr/station_24.php?id=133",
-      webcamUrl: "https://m.lansenvercors.com/webcams.html",
-      defaultTemp: "6.0",
-      defaultGust: "28",
-      defaultWind: "15"
-    },
-    {
-      id: 726,
-      massif: "vercors",
-      name: "Corrençon-en-Vercors",
-      alt: 1272,
-      location: "Porte des Hauts Plateaux (Veymont)",
-      rommaUrl: "https://www.romma.fr/station_24.php?id=726",
-      webcamUrl: "https://www.villarddelans.com/hiver/webcams.html",
-      defaultTemp: "7.2",
-      defaultGust: "20",
-      defaultWind: "10"
-    },
-    {
-      id: 2102,
-      massif: "vercors",
-      name: "Gresse-en-V. Gerland",
-      alt: 1512,
-      location: "Balcon Est sous le Grand Veymont",
-      rommaUrl: "https://www.romma.fr/station_24.php?id=2102",
-      webcamUrl: "https://gresse-en-vercors.fr/webcams/",
-      defaultTemp: "5.8",
-      defaultGust: "32",
-      defaultWind: "18"
-    },
-    {
-      id: 80,
-      massif: "vercors",
-      name: "Lans-en-Vercors (Village)",
-      alt: 990,
-      location: "Val de Lans • Vercors Nord",
-      rommaUrl: "https://www.romma.fr/station_24.php?id=80",
-      webcamUrl: "https://m.lansenvercors.com/webcams.html",
-      defaultTemp: "8.5",
-      defaultGust: "16",
-      defaultWind: "7"
-    },
-
-    // Oisans / Taillefer
-    {
-      id: 100,
-      massif: "oisans",
-      name: "Villard-Reymond",
-      alt: 1688,
-      location: "Balcon Taillefer / Romanche",
-      rommaUrl: "https://www.romma.fr/station_24.php?id=100",
-      webcamUrl: "https://www.bourgdoisans.com/webcams/",
-      defaultTemp: "5.5",
-      defaultGust: "25",
-      defaultWind: "14"
-    },
-    {
-      id: 169,
-      massif: "oisans",
-      name: "Séchilienne",
-      alt: 550,
-      location: "Pied Taillefer • Vallée Romanche",
-      rommaUrl: "https://www.romma.fr/station_24.php?id=169",
-      webcamUrl: "",
-      defaultTemp: "11.2",
-      defaultGust: "15",
-      defaultWind: "8"
-    },
-    {
-      id: "grave-3200",
-      massif: "oisans",
-      name: "Glacier de la Meije 3200",
-      alt: 3200,
-      location: "Téléphérique des Ruillans",
-      rommaUrl: "https://www.la-grave.com/webcams.php",
-      webcamUrl: "https://www.la-grave.com/webcams.php",
-      defaultTemp: "-1.5",
-      defaultGust: "45",
-      defaultWind: "30"
-    }
-  ];
-
-  // ========================================================
   // WMO WEATHER CODES TRANSLATOR (Norme OMM)
   // ========================================================
   const WMO_CODES = {
@@ -522,15 +321,64 @@
   let mfGpDataCache = null;
   let mfObsDataCache = null;
   let geocodeTimeout = null;
-  let currentMeteocielModel = "gfs"; // Modèle GFS NOAA (conforme capture d'écran Météociel)
   let gfsDataCache = null;
   let yrnoDataCache = null;
+  let ecmwfDataCache = null;
   let lastSuccessfulFetchTime = Date.now();
   let lastRommaRefreshTime = 0;
   let lastWebcamRefreshTime = 0;
   let isFetchingWeatherData = false;
   let currentFetchId = 0;
+  let activeWeatherAbortController = null;
+  let activeWeatherLocationKey = "";
+  let loadedTabsForLocation = { meteociel: false, ecmwf: false, arome: false };
+  let inFlightTabPromises = {};
+  let tabRenderSignatures = { meteociel: "", ecmwf: "", ecmwfWidth: 0, arome: "" };
+  let leafletLoadPromise = null;
   const AUTO_REFRESH_STALE_MS = 10 * 60 * 1000; // Actualisation automatique au-delà de 10 min
+
+  function getActiveTabKey() {
+    if (document.body && document.body.dataset && document.body.dataset.activeTab) {
+      return document.body.dataset.activeTab;
+    }
+    try {
+      const stored = localStorage.getItem("meteo_active_tab_horizontal");
+      if (stored) return stored;
+    } catch (_) {}
+    const activeBtn = document.querySelector(".tab-nav-btn.active");
+    return (activeBtn && activeBtn.dataset.tab) ? activeBtn.dataset.tab : "meteociel";
+  }
+
+  function getLocationKey(loc) {
+    if (!loc || typeof loc.lat !== "number" || typeof loc.lon !== "number") return "";
+    return `${loc.lat.toFixed(4)},${loc.lon.toFixed(4)},${Math.round(loc.alt || 0)}`;
+  }
+
+  function ensureLeafletLoaded() {
+    if (typeof L !== "undefined") return Promise.resolve();
+    if (leafletLoadPromise) return leafletLoadPromise;
+    leafletLoadPromise = new Promise((resolve, reject) => {
+      if (!document.querySelector('link[href*="leaflet@1.9.4"]')) {
+        const css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+        css.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";
+        css.crossOrigin = "";
+        document.head.appendChild(css);
+      }
+      const script = document.createElement("script");
+      script.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+      script.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
+      script.crossOrigin = "";
+      script.onload = () => resolve();
+      script.onerror = (err) => {
+        leafletLoadPromise = null;
+        reject(err);
+      };
+      document.head.appendChild(script);
+    });
+    return leafletLoadPromise;
+  }
 
   // Barre de Recherche Globale & Favoris
   const globalSearchInput = document.getElementById("globalSearchInput");
@@ -543,14 +391,10 @@
   const favFlyoutCount = document.getElementById("favFlyoutCount");
   const favFlyoutList = document.getElementById("favFlyoutList");
   const closeFavoritesFlyoutBtn = document.getElementById("closeFavoritesFlyoutBtn");
-  const favoritesBarRow = document.getElementById("favoritesBarRow");
-  const favoritesChipsContainer = document.getElementById("favoritesChipsContainer");
   const heroFavBtn = document.getElementById("heroFavBtn");
-  const heroFavLabel = document.getElementById("heroFavLabel");
 
   // Hero Section
   const topBarCityLabel = document.getElementById("topBarCityLabel");
-  const heroMassifTag = document.getElementById("heroMassifTag");
   const heroSummitName = document.getElementById("heroSummitName");
   if (topBarCityLabel && currentLocation && currentLocation.name) {
     topBarCityLabel.textContent = currentLocation.name;
@@ -558,31 +402,17 @@
   const heroDeptTag = document.getElementById("heroDeptTag");
   const heroAltitudeBadge = document.getElementById("heroAltitudeBadge");
   const heroLiveBadge = document.getElementById("heroLiveBadge");
-  const currentTemp = document.getElementById("currentTemp");
-  const currentWindchill = document.getElementById("currentWindchill");
-  const currentWind = document.getElementById("currentWind");
-  const currentGusts = document.getElementById("currentGusts");
   const currentIsoZero = document.getElementById("currentIsoZero");
-  const currentIsoStatus = document.getElementById("currentIsoStatus");
-  const currentPrecip = document.getElementById("currentPrecip");
-  const currentSnow = document.getElementById("currentSnow");
   const currentUv = document.getElementById("currentUv");
-  const currentUvAdvice = document.getElementById("currentUvAdvice");
   const currentUvIcon = document.getElementById("currentUvIcon");
   const uvMaxTag = document.getElementById("uvMaxTag");
   const uvGaugePin = document.getElementById("uvGaugePin");
   const ttUvCurrent = document.getElementById("ttUvCurrent");
   const ttUvMax = document.getElementById("ttUvMax");
   const ttUvClearSky = document.getElementById("ttUvClearSky");
-  const uvInfoBtn = document.getElementById("uvInfoBtn");
   const uvTooltipClose = document.getElementById("uvTooltipClose");
-  const metricCardUv = document.getElementById("metricCardUv");
 
-  // Météociel Section (Bloc Enroulable & Modèle GFS officiel)
-  const meteocielAccordionHeader = document.getElementById("meteocielAccordionHeader");
-  const meteocielAccordionToggle = document.getElementById("meteocielAccordionToggle");
-  const meteocielContent = document.getElementById("meteocielContent");
-  const meteocielArrow = document.getElementById("meteocielArrow");
+  // Météociel Section
   const meteocielExtLink = document.getElementById("meteocielExtLink");
   const ephemDate = document.getElementById("ephemDate");
   const ephemSaint = document.getElementById("ephemSaint");
@@ -592,25 +422,14 @@
   const ephemDawn = document.getElementById("ephemDawn");
   const ephemDusk = document.getElementById("ephemDusk");
   const ephemMoonImg = document.getElementById("ephemMoonImg");
-  const ephemMoonIcon = document.getElementById("ephemMoonIcon");
   const ephemMoonText = document.getElementById("ephemMoonText");
-  const meteocielPrecipCanvas = document.getElementById("meteocielPrecipCanvas");
   const meteocielTableBody = document.getElementById("meteocielTableBody");
 
   // Météo France Section
-  const aromeLocationTitle = document.getElementById("aromeLocationTitle");
   const meteofranceLink = document.getElementById("meteofranceLink");
   const aromeHourlyScroll = document.getElementById("aromeHourlyScroll");
-  const tabAromeHourly = document.getElementById("tabAromeHourly");
-  const tabAromeChart = document.getElementById("tabAromeChart");
-  const aromeTimelineView = document.getElementById("aromeTimelineView");
-  const aromeChartView = document.getElementById("aromeChartView");
-  const aromeChartCanvas = document.getElementById("aromeChart");
 
   // Yr.no Section
-  const yrCurrentLocationName = document.getElementById("yrCurrentLocationName");
-  const yrCurrentLocationAlt = document.getElementById("yrCurrentLocationAlt");
-  const yrnoLiveTag = document.getElementById("yrnoLiveTag");
   const yrLink = document.getElementById("yrLink");
   const yrCanvas = document.getElementById("yrnoCanvas");
   const yrnoGuideline = document.getElementById("yrnoGuideline");
@@ -621,18 +440,11 @@
   const yrnoTtWind = document.getElementById("yrnoTtWind");
   let yrnoMeteogramMeta = null;
   const yrCanvasLoading = document.getElementById("yrCanvasLoading");
-  const dailyForecastGrid = document.getElementById("dailyForecastGrid");
 
   // ROMMA Section
-  const rommaStationsGrid = document.getElementById("rommaStationsGrid");
   const rommaMapIframe = document.getElementById("rommaMapIframe");
   const rommaExtLink = document.getElementById("rommaExtLink");
   const rommaResetBtn = document.getElementById("rommaResetBtn");
-  const meteoblueMapIframe = document.getElementById("meteoblueMapIframe");
-  const meteoblueExtLink = document.getElementById("meteoblueExtLink");
-  const meteoblueResetBtn = document.getElementById("meteoblueResetBtn");
-  const rommaCenterLocationBtn = document.getElementById("rommaCenterLocationBtn");
-  const rommaCurrentViewLabel = document.getElementById("rommaCurrentViewLabel");
   const DEFAULT_ROMMA_HASH = "11.4/45.1667/5.7653"; // Saint-Martin-d'Hères par défaut
   const ROMMA_DEFAULT_CENTER = { lat: 45.1667, lon: 5.7653 }; // Saint-Martin-d'Hères
   const ROMMA_ZOOM = 11.4; // palier valide (zoomSnap 0.6 de romma.fr)
@@ -857,175 +669,9 @@
     const count = favoritesList.length;
     if (favFlyoutCount) favFlyoutCount.textContent = `(${count})`;
 
-    // 4. Pastilles favorites (Chips)
-    renderFavoritesChips();
-
-    // 5. Rendu de la liste dans le panneau déroulant (flyout)
+    // 4. Rendu de la liste dans le panneau déroulant (flyout)
     renderFavoritesFlyoutList();
   }
-
-  let favLongPressTimer = null;
-  let favIsLongPressActive = false;
-  let favLongPressChip = null;
-  let favDragStartIndex = null;
-  let favStartX = 0;
-  let favStartY = 0;
-  let favHasMoved = false;
-
-  function renderFavoritesChips() {
-    if (!favoritesChipsContainer) return;
-    favoritesChipsContainer.innerHTML = "";
-
-    // S'il n'y a aucun favori, on n'affiche rien du tout sous la recherche
-    if (favoritesList.length === 0) {
-      if (favoritesBarRow) favoritesBarRow.style.display = "none";
-      return;
-    }
-
-    if (favoritesBarRow) favoritesBarRow.style.display = "block";
-
-    favoritesList.forEach((fav, index) => {
-      const chip = document.createElement("div");
-      chip.className = "fav-chip";
-      chip.setAttribute("draggable", "true");
-      chip.dataset.index = index;
-
-      const isActive = isSameLocation(fav, currentLocation);
-      if (isActive) chip.classList.add("active");
-
-      // Nom de la ville uniquement selon la demande utilisateur
-      chip.innerHTML = `<span class="fav-chip-name">${fav.name}</span>`;
-
-      // Clic pour sélectionner la localisation (si pas en cours de réorganisation)
-      chip.addEventListener("click", (e) => {
-        if (favHasMoved || favIsLongPressActive) {
-          e.preventDefault();
-          e.stopPropagation();
-          return;
-        }
-        selectLocation(fav);
-      });
-
-      // Drag & Drop HTML5 (Souris sur PC)
-      chip.addEventListener("dragstart", (e) => {
-        draggedFavIndex = index;
-        chip.classList.add("dragging");
-        e.dataTransfer.effectAllowed = "move";
-        e.dataTransfer.setData("text/plain", index.toString());
-      });
-
-      chip.addEventListener("dragover", (e) => {
-        e.preventDefault();
-        e.dataTransfer.dropEffect = "move";
-        if (draggedFavIndex !== index) {
-          chip.classList.add("drag-over");
-        }
-      });
-
-      chip.addEventListener("dragleave", () => {
-        chip.classList.remove("drag-over");
-      });
-
-      chip.addEventListener("drop", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        chip.classList.remove("drag-over");
-        const targetIndex = Number(chip.dataset.index);
-        if (draggedFavIndex !== null && draggedFavIndex !== targetIndex) {
-          reorderFavorites(draggedFavIndex, targetIndex);
-        }
-      });
-
-      chip.addEventListener("dragend", () => {
-        chip.classList.remove("dragging");
-        draggedFavIndex = null;
-        document.querySelectorAll(".fav-chip").forEach(c => c.classList.remove("drag-over", "dragging"));
-      });
-
-      // Support Appui Long (Tactile mobile & Pointeurs)
-      chip.addEventListener("pointerdown", (e) => {
-        if (e.button !== undefined && e.button !== 0) return;
-        favStartX = e.clientX;
-        favStartY = e.clientY;
-        favHasMoved = false;
-        favIsLongPressActive = false;
-        favLongPressChip = chip;
-        favDragStartIndex = index;
-
-        favLongPressTimer = setTimeout(() => {
-          favIsLongPressActive = true;
-          chip.classList.add("is-reordering", "dragging");
-          if (navigator.vibrate) {
-            try { navigator.vibrate(50); } catch (_) {}
-          }
-        }, 360);
-      });
-
-      favoritesChipsContainer.appendChild(chip);
-    });
-  }
-
-  // Écouteurs globaux pour la réorganisation des favoris par appui long
-  window.addEventListener("pointermove", (e) => {
-    if (!favLongPressChip) return;
-    const dist = Math.hypot(e.clientX - favStartX, e.clientY - favStartY);
-    if (dist > 8) {
-      favHasMoved = true;
-    }
-    if (!favIsLongPressActive) {
-      if (dist > 10) {
-        if (favLongPressTimer) clearTimeout(favLongPressTimer);
-        favLongPressTimer = null;
-      }
-      return;
-    }
-
-    // Appui long actif : repérage du survol pour réorganiser
-    const targetEl = document.elementFromPoint(e.clientX, e.clientY);
-    const targetChip = targetEl ? targetEl.closest(".fav-chip") : null;
-    document.querySelectorAll(".fav-chip").forEach(c => {
-      if (c === targetChip && c !== favLongPressChip) {
-        c.classList.add("drag-over");
-      } else {
-        c.classList.remove("drag-over");
-      }
-    });
-  }, { passive: true });
-
-  window.addEventListener("pointerup", (e) => {
-    if (favLongPressTimer) {
-      clearTimeout(favLongPressTimer);
-      favLongPressTimer = null;
-    }
-    if (favIsLongPressActive && favLongPressChip) {
-      const targetEl = document.elementFromPoint(e.clientX, e.clientY);
-      const targetChip = targetEl ? targetEl.closest(".fav-chip") : null;
-      if (targetChip && targetChip.dataset.index != null) {
-        const targetIndex = Number(targetChip.dataset.index);
-        if (favDragStartIndex !== null && favDragStartIndex !== targetIndex) {
-          reorderFavorites(favDragStartIndex, targetIndex);
-        }
-      }
-    }
-    document.querySelectorAll(".fav-chip").forEach(c => {
-      c.classList.remove("drag-over", "dragging", "is-reordering");
-    });
-    setTimeout(() => {
-      favIsLongPressActive = false;
-      favHasMoved = false;
-      favLongPressChip = null;
-    }, 50);
-  });
-
-  window.addEventListener("pointercancel", () => {
-    if (favLongPressTimer) clearTimeout(favLongPressTimer);
-    document.querySelectorAll(".fav-chip").forEach(c => {
-      c.classList.remove("drag-over", "dragging", "is-reordering");
-    });
-    favIsLongPressActive = false;
-    favHasMoved = false;
-    favLongPressChip = null;
-  });
 
   function renderFavoritesFlyoutList() {
     if (!favFlyoutList) return;
@@ -1136,17 +782,6 @@
   // INITIALISATION
   // ========================================================
   function init() {
-    // Purger les anciens caches du Service Worker pour forcer la mise à jour
-    if ("caches" in window) {
-      caches.keys().then(keys => {
-        keys.forEach(k => {
-          if (k !== 'meteo-grenoble-v8.99') {
-            caches.delete(k);
-          }
-        });
-      });
-    }
-
     initTheme();
     loadFavorites();
     loadSearchHistory();
@@ -2334,7 +1969,9 @@
     return "https://meteofrance.com/";
   };
 
-  function updateMeteoblueHeaders(location) {
+  let meteoblueSlugLocationKey = "";
+
+  function updateMeteoblueHeaders(location, resolveRemoteSlug = false) {
     const extLink = document.getElementById("meteoblueExtLink");
     if (!extLink || !location) return;
     const lat = typeof location.lat === "number" ? location.lat : 45.1885;
@@ -2349,15 +1986,19 @@
       .replace(/[^a-z0-9]/g, "-")
       .replace(/-+/g, "-");
 
-    // Redirection directe vers la fiche météo locale (format demandé https://www.meteoblue.com/en/weather/today/grenoble_france_3014728)
-    extLink.href = `https://www.meteoblue.com/en/weather/today/${cleanName}_france`;
+    const locKey = getLocationKey(location);
+    if (meteoblueSlugLocationKey !== locKey) {
+      extLink.href = `https://www.meteoblue.com/en/weather/today/${cleanName}_france`;
+    }
 
-    // Résolution dynamique du slug officiel et identifiant Météoblue via API query3
+    if (!resolveRemoteSlug || meteoblueSlugLocationKey === locKey) return;
+    meteoblueSlugLocationKey = locKey;
+
     const queryCoord = `${lat.toFixed(4)} ${lon.toFixed(4)}`;
     fetch(`https://www.meteoblue.com/fr/server/search/query3?query=${encodeURIComponent(queryCoord)}&apikey=1iw4Jq5NZK60Ig7O`)
       .then(res => res.ok ? res.json() : null)
       .then(data => {
-        if (data && Array.isArray(data.results) && data.results.length > 0 && data.results[0].url) {
+        if (meteoblueSlugLocationKey === locKey && data && Array.isArray(data.results) && data.results.length > 0 && data.results[0].url) {
           extLink.href = `https://www.meteoblue.com/en/weather/today/${data.results[0].url}`;
         }
       })
@@ -2368,18 +2009,223 @@
     updateMeteocielHeaders(currentLocation);
     const dataToUse = gfsDataCache || weatherDataCache;
     if (dataToUse) {
-
       renderMeteocielTable(dataToUse);
     }
   }
 
+  function buildWeatherUrls(location) {
+    const inFrance = location.lat >= 41 && location.lat <= 52 && location.lon >= -5 && location.lon <= 10;
+    const baseUrl = `https://api.open-meteo.com/v1/forecast?latitude=${location.lat}&longitude=${location.lon}&elevation=${location.alt}&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,cloud_cover,surface_pressure,precipitation,snowfall,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,freezing_level_height,uv_index,uv_index_clear_sky&daily=sunrise,sunset,weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,uv_index_max,uv_index_clear_sky_max&timezone=Europe%2FParis&forecast_days=16`;
+    const mfUrl = inFrance
+      ? `https://api.open-meteo.com/v1/forecast?latitude=${location.lat}&longitude=${location.lon}&elevation=${location.alt}&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,cloud_cover,surface_pressure,precipitation,snowfall,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,freezing_level_height&daily=sunrise,sunset,weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&models=meteofrance_seamless&timezone=Europe%2FParis&forecast_days=16`
+      : baseUrl;
+    const gfsElevParam = location.isSummit ? location.alt : "nan";
+    const gfsUrl = `https://api.open-meteo.com/v1/forecast?latitude=${location.lat}&longitude=${location.lon}&elevation=${gfsElevParam}&hourly=temperature_2m,relative_humidity_2m,surface_pressure,precipitation,snowfall,wind_speed_10m,wind_direction_10m,wind_gusts_10m,freezing_level_height,weather_code&daily=sunrise,sunset&models=gfs_seamless&timezone=Europe%2FParis`;
+    const ecmwfUrl = `https://api.open-meteo.com/v1/forecast?latitude=${location.lat}&longitude=${location.lon}&elevation=${location.alt}&hourly=temperature_2m,relative_humidity_2m,surface_pressure,precipitation,snowfall,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,freezing_level_height&daily=sunrise,sunset,weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&models=ecmwf_ifs025&timezone=Europe%2FParis&forecast_days=16`;
+    const metNoAltParam = (location.isSummit && location.alt) ? `&altitude=${Math.round(location.alt)}` : "";
+    const metNoUrl = `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${location.lat.toFixed(4)}&lon=${location.lon.toFixed(4)}${metNoAltParam}`;
+    const mfToken = "__Wj7dVSTjV9YGu1guveLyDq0g7S7TfTjaHBTPTpO0kj8__";
+    return {
+      inFrance,
+      baseUrl,
+      mfUrl,
+      gfsUrl,
+      ecmwfUrl,
+      metNoUrl,
+      mfOfficialUrl: inFrance ? `https://webservice.meteofrance.com/forecast?token=${mfToken}&lat=${location.lat}&lon=${location.lon}` : null,
+      mfGpUrl: inFrance ? `https://webservice.meteofrance.com/v2/forecast/gp?token=${mfToken}&lat=${location.lat}&lon=${location.lon}&instants=morning,afternoon,evening,night` : null,
+      mfObsUrl: inFrance ? `https://webservice.meteofrance.com/observation/gridded?token=${mfToken}&lat=${location.lat}&lon=${location.lon}` : null
+    };
+  }
+
+  function mergeMfWithEcmwf(mfRawData, ecmwfData, baseData) {
+    if (!mfRawData || !mfRawData.hourly || !mfRawData.hourly.time) return null;
+    const mergedHourly = { time: mfRawData.hourly.time };
+    Object.keys(mfRawData.hourly).forEach(k => {
+      if (k !== "time" && Array.isArray(mfRawData.hourly[k])) {
+        mergedHourly[k] = mfRawData.hourly[k].slice();
+      }
+    });
+    const mergedDaily = mfRawData.daily ? { ...mfRawData.daily } : null;
+    if (mergedDaily) {
+      Object.keys(mergedDaily).forEach(k => {
+        if (Array.isArray(mergedDaily[k])) mergedDaily[k] = mergedDaily[k].slice();
+      });
+    }
+
+    const ecmwfH = (ecmwfData && ecmwfData.hourly) ? ecmwfData.hourly : (baseData ? baseData.hourly : null);
+    const ecmwfD = (ecmwfData && ecmwfData.daily) ? ecmwfData.daily : (baseData ? baseData.daily : null);
+
+    if (ecmwfH && ecmwfH.time) {
+      const ecmwfTimeIdx = new Map();
+      for (let i = 0; i < ecmwfH.time.length; i++) ecmwfTimeIdx.set(ecmwfH.time[i], i);
+      Object.keys(mergedHourly).forEach(k => {
+        if (k === "time" || !Array.isArray(mergedHourly[k])) return;
+        const arr = mergedHourly[k];
+        const fallbackArr = ecmwfH[k];
+        if (!fallbackArr) return;
+        for (let i = 0; i < arr.length; i++) {
+          if (arr[i] === null || arr[i] === undefined) {
+            const fbIdx = ecmwfTimeIdx.get(mergedHourly.time[i]);
+            if (fbIdx !== undefined && fallbackArr[fbIdx] != null) {
+              arr[i] = fallbackArr[fbIdx];
+            }
+          }
+        }
+      });
+    }
+
+    if (mergedDaily && ecmwfD && ecmwfD.time) {
+      const ecmwfDTimeIdx = new Map();
+      for (let i = 0; i < ecmwfD.time.length; i++) ecmwfDTimeIdx.set(ecmwfD.time[i], i);
+      Object.keys(mergedDaily).forEach(k => {
+        if (k === "time" || !Array.isArray(mergedDaily[k])) return;
+        const dArr = mergedDaily[k];
+        const fallbackDArr = ecmwfD[k];
+        if (!fallbackDArr) return;
+        for (let i = 0; i < dArr.length; i++) {
+          if (dArr[i] === null || dArr[i] === undefined) {
+            const fbDIdx = ecmwfDTimeIdx.get(mergedDaily.time[i]);
+            if (fbDIdx !== undefined && fallbackDArr[fbDIdx] != null) {
+              dArr[i] = fallbackDArr[fbDIdx];
+            }
+          }
+        }
+      });
+    }
+
+    return { ...mfRawData, hourly: mergedHourly, daily: mergedDaily };
+  }
+
+  function safeFetchJson(url, signal) {
+    if (!url) return Promise.resolve(null);
+    return fetch(url, { cache: "no-store", signal })
+      .then(r => r.ok ? r.json() : null)
+      .catch(err => {
+        if (err && err.name === "AbortError") throw err;
+        return null;
+      });
+  }
+
+  async function ensureTabWeatherData(tabKey) {
+    if (!currentLocation) return;
+    if (tabKey !== "meteociel" && tabKey !== "ecmwf" && tabKey !== "arome") return;
+    if (loadedTabsForLocation[tabKey]) return;
+    if (inFlightTabPromises[tabKey]) return inFlightTabPromises[tabKey];
+
+    const loc = currentLocation;
+    const locKey = getLocationKey(loc);
+    const fetchId = currentFetchId;
+    const signal = activeWeatherAbortController ? activeWeatherAbortController.signal : undefined;
+    const urls = buildWeatherUrls(loc);
+
+    const promise = (async () => {
+      try {
+        if (tabKey === "meteociel") {
+          const gfsData = await safeFetchJson(urls.gfsUrl, signal);
+          if (fetchId !== currentFetchId || getLocationKey(currentLocation) !== locKey) return;
+          if (gfsData && gfsData.hourly) {
+            gfsDataCache = gfsData;
+            loadedTabsForLocation.meteociel = true;
+            tabRenderSignatures.meteociel = "";
+            if (getActiveTabKey() === "meteociel") {
+              renderSelectedMeteocielModel();
+              tabRenderSignatures.meteociel = `${locKey}|${lastSuccessfulFetchTime}`;
+            }
+          }
+        } else if (tabKey === "ecmwf") {
+          if (yrCanvasLoading) yrCanvasLoading.style.display = "flex";
+          const [metNoData, ecmwfData] = await Promise.all([
+            safeFetchJson(urls.metNoUrl, signal),
+            ecmwfDataCache ? Promise.resolve(ecmwfDataCache) : safeFetchJson(urls.ecmwfUrl, signal)
+          ]);
+          if (fetchId !== currentFetchId || getLocationKey(currentLocation) !== locKey) return;
+          if (ecmwfData) ecmwfDataCache = ecmwfData;
+          let yrProcessed = metNoData ? convertMetNoToHourly(metNoData) : null;
+          if (!yrProcessed || !yrProcessed.hourly || yrProcessed.hourly.time.length === 0) {
+            yrProcessed = ecmwfDataCache || weatherDataCache;
+          }
+          if (yrProcessed && yrProcessed.hourly) {
+            yrnoDataCache = yrProcessed;
+            loadedTabsForLocation.ecmwf = true;
+            tabRenderSignatures.ecmwf = "";
+            const ecmwfSec = document.getElementById("ecmwfSection");
+            if (getActiveTabKey() === "ecmwf" && ecmwfSec && ecmwfSec.offsetParent !== null) {
+              drawYrnoMeteogram(yrnoDataCache);
+            }
+          }
+        } else if (tabKey === "arome") {
+          const [mfRawData, ecmwfData, mfOfficialData, mfGpData, mfObsData] = await Promise.all([
+            safeFetchJson(urls.mfUrl, signal),
+            ecmwfDataCache ? Promise.resolve(ecmwfDataCache) : safeFetchJson(urls.ecmwfUrl, signal),
+            safeFetchJson(urls.mfOfficialUrl, signal),
+            safeFetchJson(urls.mfGpUrl, signal),
+            safeFetchJson(urls.mfObsUrl, signal)
+          ]);
+          if (fetchId !== currentFetchId || getLocationKey(currentLocation) !== locKey) return;
+          if (ecmwfData) ecmwfDataCache = ecmwfData;
+          const mfMerged = mergeMfWithEcmwf(mfRawData, ecmwfDataCache, weatherDataCache);
+          aromeDataCache = mfRawData || weatherDataCache;
+          mfDataCache = mfMerged || aromeDataCache || weatherDataCache;
+          mfOfficialDataCache = mfOfficialData;
+          mfGpDataCache = mfGpData;
+          mfObsDataCache = mfObsData;
+          loadedTabsForLocation.arome = true;
+          tabRenderSignatures.arome = "";
+          if (weatherDataCache) renderCurrentMetrics(weatherDataCache);
+          if (getActiveTabKey() === "arome") {
+            renderAromeTimeline(mfDataCache || aromeDataCache);
+            tabRenderSignatures.arome = `${locKey}|${lastSuccessfulFetchTime}`;
+          }
+        }
+      } catch (err) {
+        if (!err || err.name !== "AbortError") {
+          console.warn(`Erreur chargement onglet ${tabKey}:`, err);
+        }
+      } finally {
+        delete inFlightTabPromises[tabKey];
+        if (tabKey === "ecmwf" && yrCanvasLoading) {
+          yrCanvasLoading.style.display = "none";
+        }
+      }
+    })();
+
+    inFlightTabPromises[tabKey] = promise;
+    return promise;
+  }
+
   // ========================================================
-  // CHARGEMENT UNIFIÉ DE TOUTES LES PRÉVISIONS DU SITE (EN DIRECT)
+  // CHARGEMENT UNIFIÉ ET PRIORISÉ PAR ONGLET ACTIF (EN DIRECT)
   // ========================================================
   async function loadAllLocationData(location, forceFresh = true) {
     if (!location) return;
 
-    // 1. Mise à jour immédiate des titres et badges d'en-tête (sans lat/lon et sans doublon d'altitude)
+    const locKey = getLocationKey(location);
+    const locationChanged = locKey !== activeWeatherLocationKey;
+    if (activeWeatherAbortController) {
+      activeWeatherAbortController.abort();
+    }
+    activeWeatherAbortController = new AbortController();
+    const signal = activeWeatherAbortController.signal;
+
+    activeWeatherLocationKey = locKey;
+    loadedTabsForLocation = { meteociel: false, ecmwf: false, arome: false };
+    inFlightTabPromises = {};
+    tabRenderSignatures = { meteociel: "", ecmwf: "", ecmwfWidth: 0, arome: "" };
+
+    if (locationChanged) {
+      weatherDataCache = null;
+      aromeDataCache = null;
+      mfDataCache = null;
+      mfOfficialDataCache = null;
+      mfGpDataCache = null;
+      mfObsDataCache = null;
+      gfsDataCache = null;
+      yrnoDataCache = null;
+      ecmwfDataCache = null;
+    }
+
+    // 1. Mise à jour immédiate des titres et badges d'en-tête
     if (globalSearchInput) globalSearchInput.value = "";
     if (heroSummitName) heroSummitName.textContent = location.name;
     if (topBarCityLabel) topBarCityLabel.textContent = location.name;
@@ -2400,127 +2246,76 @@
       heroDeptTag.textContent = deptText;
       heroDeptTag.style.display = deptText ? "inline" : "none";
     }
-    if (heroMassifTag) {
-      if (location.isLake) {
-        heroMassifTag.textContent = location.admin1 ? `🌊 Lac • ${location.admin1}` : "🌊 Lac / Plan d'eau";
-      } else if (location.isHut) {
-        heroMassifTag.textContent = location.admin1 ? `🏡 Refuge • ${location.admin1}` : "🏡 Refuge / Cabane";
-      } else {
-        heroMassifTag.textContent = location.admin1 || (location.isSummit ? "Sommet Alpe" : "Vallée / Ville");
-      }
-    }
 
+    const activeTab = getActiveTabKey();
     updateMeteocielHeaders(location);
     updateYrnoHeaders(location);
     updateMeteofranceHeaders(location);
-    updateMeteoblueHeaders(location);
+    updateMeteoblueHeaders(location, activeTab === "meteoblue");
     updateWebcamsSection(location);
     renderEphemeris(null, location);
 
-    if (yrCurrentLocationName) yrCurrentLocationName.textContent = location.name;
-    if (yrCurrentLocationAlt) yrCurrentLocationAlt.textContent = `${Math.round(location.alt).toLocaleString('fr-FR')} m`;
-
-    // Pas d'utilisation de cache : requêtes toujours réelles et fraîches en direct
-    // (si pas de réseau, aucune donnée obsolète masquant l'erreur)
-
-    if (!forceFresh) {
-      if (aromeHourlyScroll) aromeHourlyScroll.innerHTML = '<div class="loading-state">Calcul des prévisions en direct...</div>';
-      if (yrCanvasLoading) yrCanvasLoading.style.display = "flex";
-      if (dailyForecastGrid) dailyForecastGrid.innerHTML = '<div class="loading-state">Calcul des tendances 7 jours ECMWF...</div>';
+    if (!forceFresh && activeTab === "ecmwf" && yrCanvasLoading) {
+      yrCanvasLoading.style.display = "flex";
     }
 
     const fetchId = ++currentFetchId;
     isFetchingWeatherData = true;
 
-    // 2. Requêtes API TOUJOURS EN DIRECT (cache: 'no-store') avec rendu progressif ultra-rapide
     try {
-      const fetchOpts = { cache: "no-store" };
+      const urls = buildWeatherUrls(location);
+      const basePromise = safeFetchJson(urls.baseUrl, signal);
 
-      // a) Modèle de Base Haute Résolution Étendu 16 jours (T°, Isotherme, Lever/Coucher, WMO codes, Indice UV & Ciel clair)
-      const baseUrl = `https://api.open-meteo.com/v1/forecast?latitude=${location.lat}&longitude=${location.lon}&elevation=${location.alt}&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,cloud_cover,surface_pressure,precipitation,snowfall,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,freezing_level_height,uv_index,uv_index_clear_sky&daily=sunrise,sunset,weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,uv_index_max,uv_index_clear_sky_max&timezone=Europe%2FParis&forecast_days=16`;
+      let gfsPromise = Promise.resolve(null);
+      let metNoPromise = Promise.resolve(null);
+      let ecmwfPromise = Promise.resolve(null);
+      let mfRawPromise = Promise.resolve(null);
+      let mfOfficialPromise = Promise.resolve(null);
+      let mfGpPromise = Promise.resolve(null);
+      let mfObsPromise = Promise.resolve(null);
 
-      // b) Modèle officiel Météo-France Étendu 16 jours (AROME HD 1.3km pour 0-42h + ARPEGE pour 42-96h via meteofrance_seamless)
-      const inFrance = location.lat >= 41 && location.lat <= 52 && location.lon >= -5 && location.lon <= 10;
-      const mfUrl = inFrance
-        ? `https://api.open-meteo.com/v1/forecast?latitude=${location.lat}&longitude=${location.lon}&elevation=${location.alt}&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,cloud_cover,surface_pressure,precipitation,snowfall,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,freezing_level_height&daily=sunrise,sunset,weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&models=meteofrance_seamless&timezone=Europe%2FParis&forecast_days=16`
-        : baseUrl;
-
-      // c) Modèle AROME HD 1.3km Météo-France (Spécifique Météociel Haute Résolution)
-      const aromeUrl = inFrance
-        ? `https://api.open-meteo.com/v1/forecast?latitude=${location.lat}&longitude=${location.lon}&elevation=${location.alt}&hourly=temperature_2m,relative_humidity_2m,surface_pressure,precipitation,snowfall,wind_speed_10m,wind_direction_10m,wind_gusts_10m,freezing_level_height,weather_code&models=meteofrance_arome_france_hd&timezone=Europe%2FParis`
-        : baseUrl;
-
-      // d) Modèle GFS 0.25° NOAA (Météociel Classique 3 jours : grille brute GFS sans correction altimétrique artificielle pour les villes)
-      const gfsElevParam = location.isSummit ? location.alt : "nan";
-      const gfsUrl = `https://api.open-meteo.com/v1/forecast?latitude=${location.lat}&longitude=${location.lon}&elevation=${gfsElevParam}&hourly=temperature_2m,relative_humidity_2m,surface_pressure,precipitation,snowfall,wind_speed_10m,wind_direction_10m,wind_gusts_10m,freezing_level_height,weather_code&daily=sunrise,sunset&models=gfs_seamless&timezone=Europe%2FParis`;
-
-      // e) Modèle ECMWF IFS 0.25° (Centre Européen / Base de Yr.no et tendances 15 jours Météo-France)
-      const ecmwfUrl = `https://api.open-meteo.com/v1/forecast?latitude=${location.lat}&longitude=${location.lon}&elevation=${location.alt}&hourly=temperature_2m,relative_humidity_2m,surface_pressure,precipitation,snowfall,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,freezing_level_height&daily=sunrise,sunset,weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&models=ecmwf_ifs025&timezone=Europe%2FParis&forecast_days=16`;
-
-      // f) API officielle MET Norway (Yr.no) en direct
-      const metNoAltParam = (location.isSummit && location.alt) ? `&altitude=${Math.round(location.alt)}` : "";
-      let fastRenderedYrno = false;
-      const metNoPromise = fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${location.lat.toFixed(4)}&lon=${location.lon.toFixed(4)}${metNoAltParam}`, fetchOpts)
-        .then(r => r.ok ? r.json() : null)
-        .then(data => {
+      // Priorité absolue : charger uniquement les flux de l'onglet actif + socle baseUrl
+      if (activeTab === "ecmwf") {
+        metNoPromise = safeFetchJson(urls.metNoUrl, signal).then(data => {
           if (data && fetchId === currentFetchId) {
             const yrFast = convertMetNoToHourly(data);
             if (yrFast && yrFast.hourly && yrFast.hourly.time.length > 0) {
               yrnoDataCache = yrFast;
-              fastRenderedYrno = true;
-              drawYrnoMeteogram(yrnoDataCache);
+              loadedTabsForLocation.ecmwf = true;
+              const ecmwfSec = document.getElementById("ecmwfSection");
+              if (getActiveTabKey() === "ecmwf" && ecmwfSec && ecmwfSec.offsetParent !== null) {
+                drawYrnoMeteogram(yrnoDataCache);
+              }
             }
           }
           return data;
-        })
-        .catch(errMet => {
-          console.warn("Repli sur modèle ECMWF IFS (MET Norway non joignable):", errMet);
-          return null;
         });
-
-      // Fast-path Météociel : rendu immédiat dès réception de GFS sans attendre les 8 autres flux
-      let fastRenderedMeteociel = false;
-      const gfsPromise = fetch(gfsUrl, fetchOpts)
-        .then(r => r.ok ? r.json() : null)
-        .then(data => {
+      } else if (activeTab === "arome") {
+        mfRawPromise = safeFetchJson(urls.mfUrl, signal);
+        ecmwfPromise = safeFetchJson(urls.ecmwfUrl, signal);
+        mfOfficialPromise = safeFetchJson(urls.mfOfficialUrl, signal);
+        mfGpPromise = safeFetchJson(urls.mfGpUrl, signal);
+        mfObsPromise = safeFetchJson(urls.mfObsUrl, signal);
+      } else {
+        // Météociel (ou onglets carte/webcams : préchauffe Météociel avec GFS uniquement -> 2 requêtes au total)
+        gfsPromise = safeFetchJson(urls.gfsUrl, signal).then(data => {
           if (data && data.hourly && fetchId === currentFetchId) {
             gfsDataCache = data;
-            fastRenderedMeteociel = true;
-            renderSelectedMeteocielModel();
+            loadedTabsForLocation.meteociel = true;
+            if (getActiveTabKey() === "meteociel") {
+              renderSelectedMeteocielModel();
+              tabRenderSignatures.meteociel = `${locKey}|${lastSuccessfulFetchTime}`;
+            }
           }
           return data;
-        })
-        .catch(() => null);
+        });
+      }
 
-      // g) APIs officielles Météo-France en direct (prévisions expertisées, périodes grand public et observation temps réel)
-      const mfToken = "__Wj7dVSTjV9YGu1guveLyDq0g7S7TfTjaHBTPTpO0kj8__";
-      const mfOfficialUrl = inFrance
-        ? `https://webservice.meteofrance.com/forecast?token=${mfToken}&lat=${location.lat}&lon=${location.lon}`
-        : null;
-      const mfGpUrl = inFrance
-        ? `https://webservice.meteofrance.com/v2/forecast/gp?token=${mfToken}&lat=${location.lat}&lon=${location.lon}&instants=morning,afternoon,evening,night`
-        : null;
-      const mfObsUrl = inFrance
-        ? `https://webservice.meteofrance.com/observation/gridded?token=${mfToken}&lat=${location.lat}&lon=${location.lon}`
-        : null;
-
-      const mfOfficialPromise = mfOfficialUrl
-        ? fetch(mfOfficialUrl, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null)
-        : Promise.resolve(null);
-      const mfGpPromise = mfGpUrl
-        ? fetch(mfGpUrl, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null)
-        : Promise.resolve(null);
-      const mfObsPromise = mfObsUrl
-        ? fetch(mfObsUrl, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null)
-        : Promise.resolve(null);
-
-      // Lancement simultané des requêtes
-      const [baseData, mfRawData, aromeData, gfsData, ecmwfData, metNoData, mfOfficialData, mfGpData, mfObsData] = await Promise.all([
-        fetch(baseUrl, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null),
-        fetch(mfUrl, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null),
-        fetch(aromeUrl, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null),
+      const [baseData, mfRawData, gfsData, ecmwfData, metNoData, mfOfficialData, mfGpData, mfObsData] = await Promise.all([
+        basePromise,
+        mfRawPromise,
         gfsPromise,
-        fetch(ecmwfUrl, fetchOpts).then(r => r.ok ? r.json() : null).catch(() => null),
+        ecmwfPromise,
         metNoPromise,
         mfOfficialPromise,
         mfGpPromise,
@@ -2529,103 +2324,44 @@
 
       if (fetchId !== currentFetchId) return;
 
-      // Fusion intelligente pour Météo-France :
-      // 1. Modèle officiel Météo-France (AROME 1.3km + ARPEGE via meteofrance_seamless) pour les 4-5 premiers jours
-      // 2. Continuité sur ECMWF IFS 0.25° pour les jours suivants (J+5 à J+15), exactement comme Météo-France officiel
-      let mfMergedData = null;
-      if (mfRawData && mfRawData.hourly && mfRawData.hourly.time) {
-        mfMergedData = JSON.parse(JSON.stringify(mfRawData));
-        const ecmwfH = (ecmwfData && ecmwfData.hourly) ? ecmwfData.hourly : (baseData ? baseData.hourly : null);
-        const ecmwfD = (ecmwfData && ecmwfData.daily) ? ecmwfData.daily : (baseData ? baseData.daily : null);
-
-        // Compléter hourly quand meteofrance_seamless est null (au-delà de J+4)
-        if (ecmwfH && ecmwfH.time) {
-          const ecmwfTimes = ecmwfH.time;
-          const hourlyKeys = Object.keys(mfMergedData.hourly);
-          hourlyKeys.forEach(k => {
-            if (k === 'time' || !Array.isArray(mfMergedData.hourly[k])) return;
-            const arr = mfMergedData.hourly[k];
-            const fallbackArr = ecmwfH[k];
-            if (!fallbackArr) return;
-            for (let i = 0; i < arr.length; i++) {
-              if (arr[i] === null || arr[i] === undefined) {
-                const tStr = mfMergedData.hourly.time[i];
-                const fbIdx = ecmwfTimes.indexOf(tStr);
-                if (fbIdx !== -1 && fallbackArr[fbIdx] != null) {
-                  arr[i] = fallbackArr[fbIdx];
-                }
-              }
-            }
-          });
-        }
-
-        // Compléter daily quand meteofrance_seamless est null
-        if (mfMergedData.daily && ecmwfD && ecmwfD.time) {
-          const ecmwfDTimes = ecmwfD.time;
-          const dailyKeys = Object.keys(mfMergedData.daily);
-          dailyKeys.forEach(k => {
-            if (k === 'time' || !Array.isArray(mfMergedData.daily[k])) return;
-            const dArr = mfMergedData.daily[k];
-            const fallbackDArr = ecmwfD[k];
-            if (!fallbackDArr) return;
-            for (let i = 0; i < dArr.length; i++) {
-              if (dArr[i] === null || dArr[i] === undefined) {
-                const dStr = mfMergedData.daily.time[i];
-                const fbDIdx = ecmwfDTimes.indexOf(dStr);
-                if (fbDIdx !== -1 && fallbackDArr[fbDIdx] != null) {
-                  dArr[i] = fallbackDArr[fbDIdx];
-                }
-              }
-            }
-          });
-        }
-      }
-
-      // Enrichissement d'AROME HD avec les données de base pour les champs non fournis par le modèle brut
-      if (aromeData && aromeData.hourly && baseData && baseData.hourly) {
-        const fieldsToBackfill = ['weather_code', 'freezing_level_height', 'snowfall', 'surface_pressure', 'dew_point_2m', 'cloud_cover'];
-        const aromeTimes = aromeData.hourly.time || [];
-        const baseTimes = baseData.hourly.time || [];
-
-        fieldsToBackfill.forEach(field => {
-          const aromeArr = aromeData.hourly[field];
-          const baseArr = baseData.hourly[field];
-          if (!baseArr) return;
-
-          const isAllNull = !aromeArr || aromeArr.every(v => v === null || v === undefined);
-          if (isAllNull) {
-            aromeData.hourly[field] = aromeTimes.map(tStr => {
-              const bIdx = baseTimes.indexOf(tStr);
-              return bIdx !== -1 ? baseArr[bIdx] : null;
-            });
-          }
-        });
-      }
-
-      const primaryData = baseData || aromeData || gfsData || ecmwfData;
+      const primaryData = baseData || mfRawData || gfsData || ecmwfData;
       if (!primaryData || !primaryData.hourly) {
         throw new Error("Impossible de récupérer les données météo");
       }
 
       weatherDataCache = primaryData;
-      aromeDataCache = aromeData || primaryData;
-      mfDataCache = mfMergedData || aromeData || primaryData;
-      mfOfficialDataCache = mfOfficialData;
-      mfGpDataCache = mfGpData;
-      mfObsDataCache = mfObsData;
-      gfsDataCache = gfsData || primaryData;
+      if (ecmwfData) ecmwfDataCache = ecmwfData;
 
-      // Traitement Yr.no officiel
-      let yrProcessed = null;
-      if (metNoData) {
-        yrProcessed = convertMetNoToHourly(metNoData);
+      if (activeTab === "arome") {
+        const mfMergedData = mergeMfWithEcmwf(mfRawData, ecmwfData, baseData);
+        aromeDataCache = mfRawData || primaryData;
+        mfDataCache = mfMergedData || aromeDataCache;
+        mfOfficialDataCache = mfOfficialData;
+        mfGpDataCache = mfGpData;
+        mfObsDataCache = mfObsData;
+        loadedTabsForLocation.arome = true;
       }
-      if (!yrProcessed || !yrProcessed.hourly || yrProcessed.hourly.time.length === 0) {
-        yrProcessed = ecmwfData || primaryData;
-      }
-      yrnoDataCache = yrProcessed;
 
-      // Mise à jour de l'horodatage en direct et horodatage de succès
+      if (activeTab === "ecmwf" && !loadedTabsForLocation.ecmwf) {
+        let yrProcessed = metNoData ? convertMetNoToHourly(metNoData) : null;
+        if (!yrProcessed || !yrProcessed.hourly || yrProcessed.hourly.time.length === 0) {
+          const fallbackEcmwf = ecmwfData || await safeFetchJson(urls.ecmwfUrl, signal);
+          if (fetchId !== currentFetchId) return;
+          if (fallbackEcmwf) ecmwfDataCache = fallbackEcmwf;
+          yrProcessed = fallbackEcmwf || primaryData;
+        }
+        yrnoDataCache = yrProcessed;
+        loadedTabsForLocation.ecmwf = true;
+      }
+
+      if (gfsData) {
+        gfsDataCache = gfsData;
+        loadedTabsForLocation.meteociel = true;
+      } else if (!gfsDataCache && activeTab === "meteociel") {
+        gfsDataCache = primaryData;
+        loadedTabsForLocation.meteociel = true;
+      }
+
       const now = new Date();
       const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       lastSuccessfulFetchTime = Date.now();
@@ -2633,27 +2369,27 @@
         heroLiveBadge.textContent = `● ${timeStr}`;
       }
 
-      // 3. Rendu de tous les modules de l'application
+      // Rendu du socle commun (Éphéméride, UV, Isotherme 0°C) et de l'onglet actif uniquement
       renderCurrentMetrics(primaryData);
       renderEphemeris(primaryData, location);
 
-      // Rendu Météociel si non déjà rendu par le fast-path GFS
-      if (!fastRenderedMeteociel) {
-        renderSelectedMeteocielModel();
+      const currentTabNow = getActiveTabKey();
+      if (currentTabNow === "meteociel") {
+        const sig = `${locKey}|${lastSuccessfulFetchTime}`;
+        if (tabRenderSignatures.meteociel !== sig) {
+          renderSelectedMeteocielModel();
+          tabRenderSignatures.meteociel = sig;
+        }
+      } else if (currentTabNow === "arome") {
+        renderAromeTimeline(mfDataCache || aromeDataCache || primaryData);
+        tabRenderSignatures.arome = `${locKey}|${lastSuccessfulFetchTime}`;
+      } else if (currentTabNow === "ecmwf") {
+        const ecmwfSec = document.getElementById("ecmwfSection");
+        if (ecmwfSec && ecmwfSec.offsetParent !== null) {
+          drawYrnoMeteogram(yrnoDataCache || primaryData);
+        }
       }
 
-      // Rendu Météo-France (alimenté par le modèle officiel Météo-France AROME + ARPEGE étendu)
-      renderAromeTimeline(mfDataCache || aromeDataCache);
-      if (tabAromeChart && tabAromeChart.classList.contains("active")) {
-        drawAromeChart(aromeDataCache);
-      }
-
-      // Rendu Yr.no (si non déjà rendu par le fast-path MET Norway)
-      if (!fastRenderedYrno) {
-        drawYrnoMeteogram(yrnoDataCache);
-      }
-      renderEcmwfDaily(ecmwfData || primaryData);
-      renderRommaStations(location);
       updateMeteoblueMap(location);
       const mbSec = document.getElementById("meteoblueSection");
       if (radarMap && mbSec && mbSec.offsetParent !== null) {
@@ -2661,6 +2397,7 @@
       }
 
     } catch (err) {
+      if (err && err.name === "AbortError") return;
       console.error("Échec récupération météo en direct:", err);
       if (heroLiveBadge) {
         heroLiveBadge.textContent = "⚠️ Connexion interrompue • Cliquez pour réessayer";
@@ -2671,9 +2408,6 @@
         aromeHourlyScroll.innerHTML = '<div class="error-banner">⚠️ Erreur de connexion aux serveurs météo. <button id="btnRetryArome" class="ext-link-btn" style="margin-left:10px;padding:4px 8px;font-size:0.8rem;">Réessayer</button></div>';
         const btn = document.getElementById("btnRetryArome");
         if (btn) btn.onclick = () => loadAllLocationData(currentLocation, true);
-      }
-      if (dailyForecastGrid) {
-        dailyForecastGrid.innerHTML = '<div class="error-banner">⚠️ Données temporairement indisponibles.</div>';
       }
     } finally {
       if (fetchId === currentFetchId) {
@@ -2687,274 +2421,6 @@
   // EVENT LISTENERS
   // ========================================================
   function setupEventListeners() {
-    if (tabAromeHourly && tabAromeChart) {
-      tabAromeHourly.addEventListener("click", () => {
-        tabAromeHourly.classList.add("active");
-        tabAromeChart.classList.remove("active");
-        if (aromeTimelineView) aromeTimelineView.style.display = "block";
-        if (aromeChartView) aromeChartView.style.display = "none";
-      });
-
-      tabAromeChart.addEventListener("click", () => {
-        tabAromeChart.classList.add("active");
-        tabAromeHourly.classList.remove("active");
-        if (aromeTimelineView) aromeTimelineView.style.display = "none";
-        if (aromeChartView) aromeChartView.style.display = "block";
-        if (aromeDataCache) {
-          drawAromeChart(aromeDataCache);
-        }
-      });
-    }
-
-    // Blocs Accordéons / Enroulables (Tous les modules du dashboard)
-    function setupAccordions() {
-      const accordions = [
-
-        {
-          sectionId: "meteocielCitySection",
-          headerId: "meteocielAccordionHeader",
-          onExpand: () => {
-            if (gfsDataCache || weatherDataCache) {
-              // Diagramme précipitations supprimé
-            }
-          }
-        },
-        {
-          sectionId: "aromeSection",
-          headerId: "aromeAccordionHeader",
-          onExpand: () => {
-            if (tabAromeChart && tabAromeChart.classList.contains("active") && aromeDataCache) {
-              drawAromeChart(aromeDataCache);
-            }
-          }
-        },
-        {
-          sectionId: "ecmwfSection",
-          headerId: "yrnoAccordionHeader",
-          onExpand: () => {
-            if (yrnoDataCache || weatherDataCache) {
-              drawYrnoMeteogram(yrnoDataCache || weatherDataCache);
-            }
-          }
-        },
-        {
-          sectionId: "rommaSection",
-          headerId: "rommaAccordionHeader",
-          onExpand: null
-        },
-        {
-          sectionId: "meteoblueSection",
-          headerId: "meteoblueAccordionHeader",
-          onExpand: () => {
-            if (radarMap) {
-              setTimeout(() => radarMap.invalidateSize(), 150);
-            }
-          }
-        }
-      ];
-
-      accordions.forEach(({ sectionId, headerId, onExpand }) => {
-        const section = document.getElementById(sectionId);
-        const header = document.getElementById(headerId);
-        if (!section || !header) return;
-
-        const body = section.querySelector(".accordion-body");
-        if (!body) return;
-
-        function toggle() {
-          const isCollapsed = body.classList.toggle("collapsed");
-          header.classList.toggle("collapsed", isCollapsed);
-          section.classList.toggle("collapsed", isCollapsed);
-          header.setAttribute("aria-expanded", !isCollapsed);
-
-          if (!isCollapsed && typeof onExpand === "function") {
-            requestAnimationFrame(() => {
-              onExpand();
-            });
-          }
-        }
-
-        header.addEventListener("click", (e) => {
-          if (e.target.closest("a, button, input, select, .unit-toggle-btn, .ext-link-btn")) return;
-          toggle();
-        });
-
-        header.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            if (e.target.closest("a, button, input, select, .unit-toggle-btn, .ext-link-btn, .block-drag-handle")) return;
-            e.preventDefault();
-            toggle();
-          }
-        });
-      });
-    }
-
-    // Réorganisation verticale des blocs via le bouton burger (Souris, Tactile & Clavier + Persistance localStorage)
-    function setupBlockReordering() {
-      const mainContainer = document.querySelector("main.main-content");
-      if (!mainContainer) return;
-      const BLOCKS_ORDER_KEY = "meteo_blocks_order_v1";
-
-      function getBlocks() {
-        return Array.from(mainContainer.querySelectorAll(":scope > section.card"));
-      }
-
-      function saveBlocksOrder() {
-        try {
-          const order = getBlocks().map(sec => sec.id).filter(Boolean);
-          localStorage.setItem(BLOCKS_ORDER_KEY, JSON.stringify(order));
-        } catch (e) {
-          console.warn("Erreur sauvegarde ordre des blocs:", e);
-        }
-      }
-
-      function restoreBlocksOrder() {
-        try {
-          const raw = localStorage.getItem(BLOCKS_ORDER_KEY);
-          if (!raw) return;
-          const savedIds = JSON.parse(raw);
-          if (!Array.isArray(savedIds) || savedIds.length === 0) return;
-
-          savedIds.forEach(id => {
-            const el = document.getElementById(id);
-            if (el && el.parentElement === mainContainer) {
-              mainContainer.appendChild(el);
-            }
-          });
-        } catch (e) {
-          console.warn("Erreur restauration ordre des blocs:", e);
-        }
-      }
-
-      restoreBlocksOrder();
-
-      let draggedSection = null;
-      let currentClientY = 0;
-      let autoScrollRaf = null;
-
-      function evaluateSwap(clientY) {
-        if (!draggedSection) return;
-        const blocks = getBlocks();
-        const idx = blocks.indexOf(draggedSection);
-        if (idx === -1) return;
-
-        if (idx > 0) {
-          const prev = blocks[idx - 1];
-          const prevRect = prev.getBoundingClientRect();
-          const prevMid = prevRect.top + prevRect.height / 2;
-          if (clientY < prevMid) {
-            mainContainer.insertBefore(draggedSection, prev);
-            return;
-          }
-        }
-
-        if (idx < blocks.length - 1) {
-          const next = blocks[idx + 1];
-          const nextRect = next.getBoundingClientRect();
-          const nextMid = nextRect.top + nextRect.height / 2;
-          if (clientY > nextMid) {
-            mainContainer.insertBefore(draggedSection, next.nextSibling);
-          }
-        }
-      }
-
-      function autoScrollLoop() {
-        if (!draggedSection) return;
-        const edgeZone = 75;
-        const maxSpeed = 14;
-        const vh = window.innerHeight;
-
-        if (currentClientY < edgeZone) {
-          const ratio = Math.max(0.15, (edgeZone - currentClientY) / edgeZone);
-          window.scrollBy(0, -Math.round(maxSpeed * ratio));
-          evaluateSwap(currentClientY);
-        } else if (currentClientY > vh - edgeZone) {
-          const ratio = Math.max(0.15, (currentClientY - (vh - edgeZone)) / edgeZone);
-          window.scrollBy(0, Math.round(maxSpeed * ratio));
-          evaluateSwap(currentClientY);
-        }
-
-        autoScrollRaf = requestAnimationFrame(autoScrollLoop);
-      }
-
-      function onPointerMove(e) {
-        if (!draggedSection) return;
-        currentClientY = e.clientY;
-        evaluateSwap(currentClientY);
-      }
-
-      function endDrag() {
-        if (!draggedSection) return;
-        if (autoScrollRaf) {
-          cancelAnimationFrame(autoScrollRaf);
-          autoScrollRaf = null;
-        }
-        draggedSection.classList.remove("block-dragging");
-        document.body.classList.remove("is-reordering-blocks");
-        draggedSection = null;
-
-        window.removeEventListener("pointermove", onPointerMove);
-        window.removeEventListener("pointerup", endDrag);
-        window.removeEventListener("pointercancel", endDrag);
-
-        saveBlocksOrder();
-        if (radarMap) {
-          setTimeout(() => radarMap.invalidateSize(), 100);
-        }
-      }
-
-      mainContainer.querySelectorAll(".block-drag-handle").forEach(handle => {
-        handle.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-        });
-
-        handle.addEventListener("pointerdown", (e) => {
-          if (e.button !== undefined && e.button !== 0) return;
-          const section = handle.closest("section.card");
-          if (!section) return;
-
-          e.preventDefault();
-          e.stopPropagation();
-
-          draggedSection = section;
-          currentClientY = e.clientY;
-          draggedSection.classList.add("block-dragging");
-          document.body.classList.add("is-reordering-blocks");
-
-          window.addEventListener("pointermove", onPointerMove, { passive: true });
-          window.addEventListener("pointerup", endDrag);
-          window.addEventListener("pointercancel", endDrag);
-
-          autoScrollRaf = requestAnimationFrame(autoScrollLoop);
-        });
-
-        handle.addEventListener("keydown", (e) => {
-          if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
-          const section = handle.closest("section.card");
-          if (!section) return;
-          e.preventDefault();
-          e.stopPropagation();
-
-          const blocks = getBlocks();
-          const idx = blocks.indexOf(section);
-          if (e.key === "ArrowUp" && idx > 0) {
-            mainContainer.insertBefore(section, blocks[idx - 1]);
-            saveBlocksOrder();
-            handle.focus();
-            section.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          } else if (e.key === "ArrowDown" && idx < blocks.length - 1) {
-            mainContainer.insertBefore(section, blocks[idx + 1].nextSibling);
-            saveBlocksOrder();
-            handle.focus();
-            section.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }
-        });
-      });
-    }
-
-    setupAccordions();
-    setupBlockReordering();
     setTimeout(() => {
       const mbSec = document.getElementById("meteoblueSection");
       if (mbSec && mbSec.offsetParent !== null) {
@@ -2964,14 +2430,6 @@
 
     // Gestion interactive de l'info-bulle Indice UV
     const uvTooltipPopover = document.getElementById("uvTooltipPopover");
-    if (uvInfoBtn && uvTooltipPopover) {
-      uvInfoBtn.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        uvTooltipPopover.classList.toggle("open");
-      });
-    }
-
     if (uvTooltipClose && uvTooltipPopover) {
       uvTooltipClose.addEventListener("click", (e) => {
         e.preventDefault();
@@ -2980,7 +2438,7 @@
       });
     }
 
-    // Fermeture automatique au clic n'importe où ailleurs (Recherche, Info-bulle UV, Favoris)
+    // Fermeture automatique au clic n'importe où ailleurs (Recherche, Info-bulle UV)
     document.addEventListener("click", (e) => {
       // 1. Fermer le menu déroulant de recherche et replier la barre de recherche en loupe seule
       const searchBox = document.getElementById("globalSearchBox");
@@ -2990,9 +2448,8 @@
         if (searchDropdown) searchDropdown.style.display = "none";
         if (searchBox) searchBox.classList.remove("search-expanded");
         closeSearchBar();
-        const clearBtn = document.getElementById("globalSearchClearBtn") || document.getElementById("globalSearchClear");
-        if (clearBtn && globalSearchInput && !globalSearchInput.value) {
-          clearBtn.style.display = "none";
+        if (globalSearchClearBtn && globalSearchInput && !globalSearchInput.value) {
+          globalSearchClearBtn.style.display = "none";
         }
       }
 
@@ -3002,15 +2459,6 @@
         if (uvCard && !uvCard.contains(e.target)) {
           uvTooltipPopover.classList.remove("open");
         }
-      }
-
-      // 3. Fermer le panneau des favoris si on clique en dehors
-      const favWrap = document.querySelector(".favorites-flyout-wrap");
-      const favFlyout = document.getElementById("favoritesFlyout");
-      if (favFlyout && favFlyout.style.display !== "none" && favWrap && !favWrap.contains(e.target)) {
-        favFlyout.style.display = "none";
-        const favBtn = document.getElementById("favoritesToggleBtn");
-        if (favBtn) favBtn.setAttribute("aria-expanded", "false");
       }
     });
 
@@ -3142,16 +2590,47 @@
       yrCanvas.addEventListener("touchend", hideYrnoTooltip);
     }
 
-    function refreshAllComponents() {
-      if (aromeChartView && aromeChartView.style.display !== "none" && aromeDataCache) {
-        drawAromeChart(aromeDataCache);
-      }
-      renderSelectedMeteocielModel();
-      if (yrnoDataCache || weatherDataCache) {
-        drawYrnoMeteogram(yrnoDataCache || weatherDataCache);
-      }
-      const mbSection = document.getElementById("meteoblueSection");
-      if (mbSection && mbSection.offsetParent !== null) {
+    function refreshAllComponents(targetTab) {
+      const activeTab = targetTab || getActiveTabKey();
+      const locKey = getLocationKey(currentLocation);
+
+      if (activeTab === "meteociel") {
+        if (!loadedTabsForLocation.meteociel) {
+          ensureTabWeatherData("meteociel");
+        } else {
+          const sig = `${locKey}|${lastSuccessfulFetchTime}`;
+          if (tabRenderSignatures.meteociel !== sig && (gfsDataCache || weatherDataCache)) {
+            renderSelectedMeteocielModel();
+            tabRenderSignatures.meteociel = sig;
+          }
+        }
+      } else if (activeTab === "ecmwf") {
+        if (!loadedTabsForLocation.ecmwf) {
+          ensureTabWeatherData("ecmwf");
+        } else {
+          const ecmwfSec = document.getElementById("ecmwfSection");
+          const scrollWrapper = yrCanvas ? yrCanvas.parentElement : null;
+          const availW = scrollWrapper ? scrollWrapper.clientWidth : 0;
+          const sig = `${locKey}|${lastSuccessfulFetchTime}`;
+          if (ecmwfSec && ecmwfSec.offsetParent !== null && (yrnoDataCache || weatherDataCache) &&
+              (tabRenderSignatures.ecmwf !== sig || Math.abs((tabRenderSignatures.ecmwfWidth || 0) - availW) > 4)) {
+            drawYrnoMeteogram(yrnoDataCache || weatherDataCache);
+            tabRenderSignatures.ecmwf = sig;
+            tabRenderSignatures.ecmwfWidth = availW;
+          }
+        }
+      } else if (activeTab === "arome") {
+        if (!loadedTabsForLocation.arome) {
+          ensureTabWeatherData("arome");
+        } else {
+          const sig = `${locKey}|${lastSuccessfulFetchTime}`;
+          if (tabRenderSignatures.arome !== sig && (mfDataCache || aromeDataCache || weatherDataCache)) {
+            renderAromeTimeline(mfDataCache || aromeDataCache || weatherDataCache);
+            tabRenderSignatures.arome = sig;
+          }
+        }
+      } else if (activeTab === "meteoblue") {
+        updateMeteoblueHeaders(currentLocation, true);
         if (!radarMap) {
           initRadarMap();
         } else {
@@ -3162,19 +2641,20 @@
             syncRadarToCurrentTime();
           }
         }
-      } else if (radarMap) {
+      } else if (activeTab === "romma") {
+        if (rommaMapIframe && rommaMapIframe.offsetParent !== null) {
+          if (!rommaMapIframe.dataset.loadedKey || rommaMapIframe.dataset.loadedKey !== rommaMapIframe.dataset.pendingKey) {
+            updateRommaMap(currentLocation, false);
+          }
+        }
+      } else if (activeTab === "webcams") {
+        mountVisibleWebcamMedia();
+      }
+
+      if (activeTab !== "meteoblue" && radarMap) {
         stopRadarPlayback();
       }
-      if (rommaMapIframe && rommaMapIframe.offsetParent !== null) {
-        // Chargement initial uniquement (aucun recentrage forcé au resize : la carte reste déplaçable)
-        if (!rommaMapIframe.dataset.loadedKey || rommaMapIframe.dataset.loadedKey !== rommaMapIframe.dataset.pendingKey) {
-          updateRommaMap(currentLocation, false);
-        }
-      }
-      const wcSection = document.getElementById("webcamsSection");
-      if (wcSection && wcSection.offsetParent !== null) {
-        mountVisibleWebcamMedia();
-      } else {
+      if (activeTab !== "webcams") {
         unmountAllWebcamMedia();
       }
     }
@@ -3183,42 +2663,27 @@
     let resizeTimer = null;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(refreshAllComponents, 120);
+      resizeTimer = setTimeout(() => refreshAllComponents(), 120);
     }, { passive: true });
 
     // ========================================================
     // GESTION UNIFIÉE DES RESSOURCES ET ACTUALISATION AUTOMATIQUE (> 10 MIN)
-    // 1. Strictement rien en arrière-plan (visibilityState !== 'visible' -> aucun calcul ni requête)
-    // 2. Actualisation automatique dès que l'utilisateur est sur le site et que les données ont > 10 min
-    // 3. Zéro rechargement inutile lors d'un simple changement d'onglet si les données ont < 10 min
     // ========================================================
-    function getActiveTabKey() {
-      const activeBtn = document.querySelector(".tab-nav-btn.active");
-      if (activeBtn && activeBtn.dataset.tab) {
-        return activeBtn.dataset.tab;
-      }
-      try {
-        const stored = localStorage.getItem("meteo_active_tab_horizontal");
-        if (stored) return stored;
-      } catch (_) {}
-      return "meteociel";
-    }
-
     function refreshActiveTabContent(force = false) {
-      // 1. Zéro activité si la page est masquée / en arrière-plan
       if (document.visibilityState !== "visible") return;
 
       const activeTab = getActiveTabKey();
       const now = Date.now();
       const isWeatherStale = (now - lastSuccessfulFetchTime) >= AUTO_REFRESH_STALE_MS;
 
-      // 2. Si les prévisions météo ont plus de 10 min (ou force=true), tout réactualiser automatiquement
       if ((force || isWeatherStale) && !isFetchingWeatherData && currentLocation) {
         loadAllLocationData(currentLocation, true);
+      } else {
+        ensureTabWeatherData(activeTab);
       }
 
-      // 3. Onglet Radar de précipitations (Météoblue)
       if (activeTab === "meteoblue") {
+        updateMeteoblueHeaders(currentLocation, true);
         if (!radarMap) {
           initRadarMap();
         } else {
@@ -3232,7 +2697,6 @@
         return;
       }
 
-      // 4. Onglet Webcams
       if (activeTab === "webcams") {
         const isWebcamStale = lastWebcamRefreshTime > 0 && (now - lastWebcamRefreshTime >= AUTO_REFRESH_STALE_MS);
         if (force || lastWebcamRefreshTime === 0 || isWebcamStale) {
@@ -3242,7 +2706,6 @@
         return;
       }
 
-      // 5. Onglet Stations ROMMA
       if (activeTab === "romma") {
         if (force || lastRommaRefreshTime === 0 || (now - lastRommaRefreshTime >= AUTO_REFRESH_STALE_MS)) {
           lastRommaRefreshTime = now;
@@ -3250,20 +2713,16 @@
             updateRommaMap(currentLocation, false);
           }
         }
-        return;
       }
     }
     window.refreshActiveTab = refreshActiveTabContent;
 
-    // Surveillance légère pendant que l'utilisateur est sur le site :
-    // déclenche l'actualisation toute seule dès que les données ont plus de 10 minutes
     setInterval(() => {
       if (document.visibilityState === "visible") {
         refreshActiveTabContent(false);
       }
     }, 30 * 1000);
 
-    // A. Événements système quand l'utilisateur revient sur l'application (au premier plan)
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
         refreshActiveTabContent(false);
@@ -3287,14 +2746,6 @@
     window.addEventListener("online", () => {
       if (document.visibilityState === "visible") {
         refreshActiveTabContent(true);
-      }
-    });
-
-    // B. Événements de navigation : quand l'utilisateur clique ou bascule sur un onglet
-    document.addEventListener("click", (e) => {
-      const btn = e.target.closest('.tab-nav-btn');
-      if (btn && document.visibilityState === "visible") {
-        setTimeout(() => refreshActiveTabContent(false), 50);
       }
     });
   }
@@ -3352,12 +2803,10 @@
       if (hourly.snowfall && hourly.snowfall[i] != null) s24 += hourly.snowfall[i];
     }
 
-    // Température & Windchill
+    // Température & Windchill (conservés dans _currentMeteoData pour Météo-France)
     let currentCalculatedWc = null;
     if (t !== null && t !== undefined) {
       currentCalculatedWc = computeWindchill(t, gust || wind || 0);
-      if (currentTemp) currentTemp.textContent = `${t.toFixed(1)} °C`;
-      if (currentWindchill) currentWindchill.textContent = `Ressentie ${currentCalculatedWc} °C`;
       window._currentMeteoData = {
         temp: t,
         windchill: currentCalculatedWc,
@@ -3365,23 +2814,7 @@
         gust: Math.round(gust || 0)
       };
     } else {
-      if (currentTemp) currentTemp.textContent = "-- °C";
-      if (currentWindchill) currentWindchill.textContent = "Non mesuré";
       window._currentMeteoData = null;
-    }
-
-    // Vent & Rafales (sécurisé si le petit carré en haut est retiré)
-    if (currentWind) {
-      currentWind.textContent = `${Math.round(wind || 0)} km/h`;
-    }
-    if (currentGusts) {
-      currentGusts.textContent = `Rafales max ${Math.round(gust || 0)} km/h`;
-      if (gust > 65) {
-        currentGusts.style.color = "#f43f5e";
-        currentGusts.textContent += " ⚠️ VENT FORT";
-      } else {
-        currentGusts.style.color = "";
-      }
     }
 
     // Isotherme 0°C (Priorité aux données officielles Météo-France si disponibles)
@@ -3392,18 +2825,9 @@
         finalIso = mfCurrentSlot.iso0;
       }
     }
-    if (finalIso !== null && finalIso !== undefined) {
-      currentIsoZero.textContent = `${Math.round(finalIso)} m`;
-    } else {
-      currentIsoZero.textContent = "-- m";
+    if (currentIsoZero) {
+      currentIsoZero.textContent = (finalIso !== null && finalIso !== undefined) ? `${Math.round(finalIso)} m` : "-- m";
     }
-    if (currentIsoStatus) {
-      currentIsoStatus.textContent = "";
-    }
-
-    // Précipitations (si élément présent dans le DOM)
-    if (currentPrecip) currentPrecip.textContent = `${p24.toFixed(1)} mm`;
-    if (currentSnow) currentSnow.textContent = s24 > 0 ? `Neige : +${Math.round(s24)} cm` : "Pas de neige annoncée";
 
     // Indice UV & Protection solaire (Échelle OMS / 11+ & Comparatif immédiat)
     if (currentUv) {
@@ -3506,12 +2930,6 @@
         const pinPercent = Math.min(100, Math.max(3, (refUv / 11) * 100));
         uvGaugePin.style.left = `${pinPercent}%`;
         uvGaugePin.style.backgroundColor = uvColor;
-      }
-
-      // Ligne d'explication concrète (si élément présent)
-      if (currentUvAdvice) {
-        currentUvAdvice.textContent = `${burnTime} • ${uvAdvice}`;
-        currentUvAdvice.style.color = uvColor;
       }
 
       // Suppression explicite de tout attribut title natif pour ne garder que l'info-bulle visuelle
@@ -3870,7 +3288,10 @@
 
     // Modèle AROME haute résolution (pour les 42 premières heures)
     const aromeH = (aromeDataCache && aromeDataCache.hourly) ? aromeDataCache.hourly : null;
-    const aromeTimes = aromeH && Array.isArray(aromeH.time) ? aromeH.time : [];
+    const aromeTimeIdxMap = new Map();
+    if (aromeH && Array.isArray(aromeH.time)) {
+      for (let k = 0; k < aromeH.time.length; k++) aromeTimeIdxMap.set(aromeH.time[k], k);
+    }
 
     // 1. Grouper les données horaires par date calendrier
     const daysMap = new Map();
@@ -3885,8 +3306,8 @@
 
       // Priorité absolue aux prévisions officielles Météo-France (Seamless AROME+ARPEGE ou AROME HD)
       const hasMasterVal = hourly.temperature_2m && hourly.temperature_2m[i] != null;
-      const aromeIdx = aromeTimes.indexOf(timeStr);
-      const useArome = !hasMasterVal && aromeIdx !== -1 && aromeH.temperature_2m && aromeH.temperature_2m[aromeIdx] != null;
+      const aromeIdx = (!hasMasterVal && aromeH) ? aromeTimeIdxMap.get(timeStr) : undefined;
+      const useArome = !hasMasterVal && aromeIdx !== undefined && aromeH.temperature_2m && aromeH.temperature_2m[aromeIdx] != null;
       const srcHourly = useArome ? aromeH : hourly;
       const srcIdx = useArome ? aromeIdx : i;
 
@@ -4045,127 +3466,6 @@
     // Afficher le détail du premier jour par défaut
     if (mfDaysForecastData.length > 0) {
       showMfDayDetail(0);
-    }
-  }
-
-  // ========================================================
-  // GRAPHIQUE CANVAS AUTONOME HAUTE PERFORMANCE
-  // ========================================================
-  function drawAromeChart(data) {
-    if (!data || !data.hourly) return;
-    const canvas = aromeChartCanvas;
-    const ctx = canvas.getContext("2d");
-
-    // Adapter la résolution retina
-    const rect = canvas.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = (rect.width || 800) * dpr;
-    canvas.height = 260 * dpr;
-    ctx.scale(dpr, dpr);
-
-    const width = rect.width || 800;
-    const height = 260;
-
-    const hourly = data.hourly;
-    const steps = Math.min(36, hourly.time.length);
-    if (steps < 2) return;
-
-    // Déterminer min/max températures
-    let minT = 999;
-    let maxT = -999;
-    let maxGust = 0;
-    let maxPrecip = 0.5;
-
-    for (let i = 0; i < steps; i++) {
-      const t = hourly.temperature_2m[i] || 0;
-      if (t < minT) minT = t;
-      if (t > maxT) maxT = t;
-
-      const g = hourly.wind_gusts_10m ? hourly.wind_gusts_10m[i] || 0 : 0;
-      if (g > maxGust) maxGust = g;
-
-      const p = hourly.precipitation ? hourly.precipitation[i] || 0 : 0;
-      if (p > maxPrecip) maxPrecip = p;
-    }
-
-    minT = Math.floor(minT) - 2;
-    maxT = Math.ceil(maxT) + 2;
-
-    const padLeft = 40;
-    const padRight = 30;
-    const padTop = 30;
-    const padBottom = 40;
-    const graphW = width - padLeft - padRight;
-    const graphH = height - padTop - padBottom;
-
-    // Clear
-    ctx.clearRect(0, 0, width, height);
-
-    // Ligne de gel 0°C (si dans la plage)
-    if (minT <= 0 && maxT >= 0) {
-      const zeroY = padTop + graphH - ((0 - minT) / (maxT - minT)) * graphH;
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.4)";
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(padLeft, zeroY);
-      ctx.lineTo(width - padRight, zeroY);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.fillStyle = "#38bdf8";
-      ctx.font = "10px sans-serif";
-      ctx.fillText("0°C", 10, zeroY + 3);
-    }
-
-    // Tracer les barres de précipitations
-    const barWidth = Math.max(4, (graphW / steps) * 0.4);
-    for (let i = 0; i < steps; i++) {
-      const p = hourly.precipitation ? hourly.precipitation[i] || 0 : 0;
-      const s = hourly.snowfall ? hourly.snowfall[i] || 0 : 0;
-      const x = padLeft + (i / (steps - 1)) * graphW;
-
-      if (p > 0 || s > 0) {
-        const barH = Math.min(graphH, (p / maxPrecip) * (graphH * 0.5));
-        ctx.fillStyle = s > 0 ? "rgba(192, 132, 252, 0.7)" : "rgba(2, 132, 199, 0.7)";
-        ctx.fillRect(x - barWidth / 2, padTop + graphH - barH, barWidth, barH);
-      }
-    }
-
-    // Tracer la courbe de température
-    ctx.strokeStyle = "#38bdf8";
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    for (let i = 0; i < steps; i++) {
-      const t = hourly.temperature_2m[i] || 0;
-      const x = padLeft + (i / (steps - 1)) * graphW;
-      const y = padTop + graphH - ((t - minT) / (maxT - minT)) * graphH;
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-
-    // Tracer les points et étiquettes heures
-    ctx.font = "10px sans-serif";
-    for (let i = 0; i < steps; i += 3) {
-      const t = hourly.temperature_2m[i] || 0;
-      const x = padLeft + (i / (steps - 1)) * graphW;
-      const y = padTop + graphH - ((t - minT) / (maxT - minT)) * graphH;
-
-      // Point
-      ctx.fillStyle = "#38bdf8";
-      ctx.beginPath();
-      ctx.arc(x, y, 3, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Texte température
-      ctx.fillStyle = "#f1f5f9";
-      ctx.fillText(`${Math.round(t)}°`, x - 8, y - 8);
-
-      // Heure en bas
-      const d = new Date(hourly.time[i]);
-      const hourStr = d.getHours() + "h";
-      ctx.fillStyle = "#94a3b8";
-      ctx.fillText(hourStr, x - 8, height - 12);
     }
   }
 
@@ -4421,7 +3721,7 @@
       const totalHours = Math.min(48, validHours);
       if (totalHours < 4) return;
 
-      const dpr = Math.max(2, window.devicePixelRatio || 1);
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
       const scrollWrapper = yrCanvas.parentElement;
       const availableW = scrollWrapper ? scrollWrapper.clientWidth : 960;
       const minSlotW = 24; // Espacement minimal de 24px par heure (conforme à l'officiel Yr.no)
@@ -4905,54 +4205,6 @@
   }
 
   // ========================================================
-  // AFFICHAGE ECMWF / YR.NO 7 JOURS
-  // ========================================================
-  function renderEcmwfDaily(data) {
-    if (!dailyForecastGrid) return;
-    const daily = data.daily;
-    if (!daily || !daily.time) return;
-
-    dailyForecastGrid.innerHTML = "";
-
-    const daysCount = daily.time.length;
-    for (let i = 0; i < daysCount; i++) {
-      const dateStr = daily.time[i]; // "2026-10-19"
-      const dateObj = new Date(dateStr + "T12:00:00");
-
-      let dayName = dateObj.toLocaleDateString("fr-FR", { weekday: "short" });
-      dayName = dayName.charAt(0).toUpperCase() + dayName.slice(1);
-      if (i === 0) dayName = "Aujourd'hui";
-      else if (i === 1) dayName = "Demain";
-
-      const formattedDate = dateObj.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
-
-      const wmo = decodeWMO(daily.weather_code ? daily.weather_code[i] : 0);
-      const tMax = daily.temperature_2m_max ? Math.round(daily.temperature_2m_max[i]) : 0;
-      const tMin = daily.temperature_2m_min ? Math.round(daily.temperature_2m_min[i]) : 0;
-      const pSum = daily.precipitation_sum ? daily.precipitation_sum[i] : 0;
-      const sSum = daily.snowfall_sum ? daily.snowfall_sum[i] : 0;
-      const gustMax = daily.wind_gusts_10m_max ? Math.round(daily.wind_gusts_10m_max[i]) : 0;
-
-      const card = document.createElement("div");
-      card.className = "daily-card";
-      card.innerHTML = `
-        <span class="daily-day">${dayName}</span>
-        <span class="daily-date">${formattedDate}</span>
-        <span class="daily-icon" title="${wmo.desc}">${wmo.icon}</span>
-        <div class="daily-temps">
-          <span class="temp-max" title="Température Maximale">${tMax}°</span>
-          <span class="temp-min" title="Température Minimale">${tMin}°</span>
-        </div>
-        <span class="daily-precip-sum">${pSum > 0 ? `💧 ${pSum.toFixed(1)} mm` : 'Sec'}</span>
-        ${sSum > 0 ? `<span style="font-size:0.75rem; color:#c084fc;">❄️ +${Math.round(sSum)} cm</span>` : ''}
-        <span class="daily-wind-max">Raf. ${gustMax} km/h</span>
-      `;
-
-      dailyForecastGrid.appendChild(card);
-    }
-  }
-
-  // ========================================================
   // CARTE INTERACTIVE DU RÉSEAU ROMMA (OFFICIELLE & DIRECTE)
   // ========================================================
   function isNearAlps(lat, lon) {
@@ -5075,7 +4327,14 @@
 
   async function initRadarMap() {
     const mapEl = document.getElementById("meteoblueRadarMap");
-    if (!mapEl || typeof L === "undefined") return;
+    if (!mapEl) return;
+    try {
+      await ensureLeafletLoaded();
+    } catch (err) {
+      console.warn("Impossible de charger Leaflet:", err);
+      return;
+    }
+    if (typeof L === "undefined") return;
 
     if (!radarMap) {
       const initialLat = currentLocation && currentLocation.lat ? currentLocation.lat : 45.1885;
@@ -5690,11 +4949,7 @@
       setTimeout(() => radarMap.invalidateSize(), 200);
     }
 
-    updateMeteoblueHeaders(location);
-  }
-
-  function renderRommaStations(loc) {
-    updateRommaMap(loc, false);
+    updateMeteoblueHeaders(location, getActiveTabKey() === "meteoblue");
   }
 
   // Événements pour recentrer la carte ROMMA
@@ -6575,13 +5830,7 @@
     if (ephemMoonText) ephemMoonText.textContent = moon.fullText;
   }
 
-  // 2. Rendu Diagramme Précipitations (mm) en bâtons bleus (Image 2)
-  function drawPrecipDiagram(data) {
-    // Supprime a la demande de l'utilisateur
-    return;
-  }
-
-  // 3. Rendu Grand Tableau Horaire Météociel à codes couleurs (Image 1)
+  // 2. Rendu Grand Tableau Horaire Météociel à codes couleurs
   function renderMeteocielTable(data) {
     if (!data || !data.hourly || !data.hourly.time) return;
     const hourly = data.hourly;
@@ -6670,7 +5919,8 @@
       curDayObj.slots.push(slot);
     });
 
-    // Génération du HTML avec les classes et styles fidèles (Screen 1)
+    // Génération du HTML avec les classes et styles fidèles (DocumentFragment unique)
+    const frag = document.createDocumentFragment();
     daysMap.forEach((group, dayGroupIdx) => {
       const dayClass = (dayGroupIdx % 2 === 0) ? "td-day-even" : "td-day-odd";
 
@@ -6755,16 +6005,17 @@
         tdTemps.textContent = getMeteocielWeatherIcon(s.weatherCode, s.isNight);
         tr.appendChild(tdTemps);
 
-        meteocielTableBody.appendChild(tr);
+        frag.appendChild(tr);
       });
     });
+    meteocielTableBody.appendChild(frag);
   }
 
   // Démarrage de l'application
   document.addEventListener("DOMContentLoaded", () => {
     init();
     if ("serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
-      navigator.serviceWorker.register("./sw.js?v=9.02").catch(err => {
+      navigator.serviceWorker.register("./sw.js?v=9.09").catch(err => {
         console.log("Service Worker non activé (normal en dev ou local) :", err);
       });
     }
