@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://webservice.meteofrance.com" crossorigin>
   <link rel="preconnect" href="https://api.met.no" crossorigin>
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
-  <link rel="stylesheet" href="style.css?v=9.10">
-  <link rel="stylesheet" href="tabs.css?v=9.10">
+  <link rel="stylesheet" href="style.css?v=9.11">
+  <link rel="stylesheet" href="tabs.css?v=9.11">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=8.79">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=8.79">
   <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=8.79">
@@ -469,9 +469,13 @@
         </div>
         <div class="accordion-body" style="padding-top: 10px;">
           <div id="parcoursOfflineBox" class="parcours-offline-box" style="display:none;">
-            <p><strong>Serveur local MétéoTrace non démarré</strong></p>
-            <p class="parcours-offline-hint">Lance <code>C:\Users\romai\.gemini\antigravity\scratch\meteo-trace\start.bat</code> sur ton PC pour afficher tes parcours Strava & GPX ici.</p>
-            <button type="button" id="parcoursRetryBtn" class="parcours-retry-btn">↻ Réessayer la connexion</button>
+            <p><strong>Serveur local MétéoTrace arrêté</strong></p>
+            <p id="parcoursOfflineStatus" class="parcours-offline-hint">Démarre MétéoTrace en un clic : il reste actif 30 minutes puis s'éteint tout seul.</p>
+            <div class="parcours-offline-actions">
+              <a id="parcoursLaunchBtn" href="meteotrace://start" class="parcours-launch-btn">▶ Lancer MétéoTrace (30 min)</a>
+              <button type="button" id="parcoursRetryBtn" class="parcours-retry-btn">↻ Réessayer</button>
+            </div>
+            <p class="parcours-offline-subhint">Première fois : autorise le protocole <code>meteotrace</code> dans ton navigateur. Secours : <code>C:\Users\romai\.gemini\antigravity\scratch\meteo-trace\start.bat</code></p>
           </div>
           <iframe
             id="parcoursIframe"
@@ -486,7 +490,7 @@
     </div>
   </main>
 
-  <script defer src="app.js?v=9.10"></script>
-  <script defer src="tabs.js?v=9.10"></script>
+  <script defer src="app.js?v=9.11"></script>
+  <script defer src="tabs.js?v=9.11"></script>
 </body>
 </html>

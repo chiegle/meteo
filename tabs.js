@@ -23,11 +23,22 @@
     };
 
     const METEOTRACE_URL = "http://127.0.0.1:8765";
+    const DEFAULT_OFFLINE_STATUS = "Démarre MétéoTrace en un clic : il reste actif 30 minutes puis s'éteint tout seul.";
+    let parcoursPollTimer = null;
+
+    function stopParcoursPolling() {
+      if (parcoursPollTimer) {
+        clearTimeout(parcoursPollTimer);
+        parcoursPollTimer = null;
+      }
+      const launchBtn = document.getElementById("parcoursLaunchBtn");
+      if (launchBtn) launchBtn.classList.remove("launching");
+    }
 
     async function checkAndLoadParcoursIframe(forceReload = false) {
       const iframe = document.getElementById("parcoursIframe");
       const offlineBox = document.getElementById("parcoursOfflineBox");
-      if (!iframe || !offlineBox) return;
+      if (!iframe || !offlineBox) return false;
 
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 2500);
@@ -38,16 +49,46 @@
         });
         clearTimeout(timer);
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        stopParcoursPolling();
         offlineBox.style.display = "none";
         iframe.style.display = "block";
         if (forceReload || !iframe.src || iframe.src === "about:blank") {
           iframe.src = METEOTRACE_URL;
         }
+        return true;
       } catch (_) {
         clearTimeout(timer);
         iframe.style.display = "none";
         offlineBox.style.display = "flex";
+        return false;
       }
+    }
+
+    function startParcoursLaunchPolling() {
+      stopParcoursPolling();
+      const statusEl = document.getElementById("parcoursOfflineStatus");
+      const launchBtn = document.getElementById("parcoursLaunchBtn");
+      if (statusEl) statusEl.textContent = "Démarrage de MétéoTrace en cours…";
+      if (launchBtn) launchBtn.classList.add("launching");
+
+      let attempts = 0;
+      const MAX_ATTEMPTS = 30; // 15 s (30 x 500 ms)
+
+      async function poll() {
+        attempts += 1;
+        const ok = await checkAndLoadParcoursIframe(false);
+        if (ok) return;
+        if (attempts >= MAX_ATTEMPTS) {
+          stopParcoursPolling();
+          if (statusEl) {
+            statusEl.textContent = "Le serveur n'a pas encore répondu. Si le navigateur a affiché une demande d'autorisation, accepte-la puis clique sur Réessayer.";
+          }
+          return;
+        }
+        parcoursPollTimer = setTimeout(poll, 500);
+      }
+
+      parcoursPollTimer = setTimeout(poll, 500);
     }
 
     // 1. Restauration de l'ordre personnalisé des onglets
@@ -153,9 +194,14 @@
 
       // Rafraîchissement intelligent de l'onglet actif si sélectionné par l'utilisateur
       if (tabKey === "parcours") {
+        const statusEl = document.getElementById("parcoursOfflineStatus");
+        if (statusEl && !parcoursPollTimer) statusEl.textContent = DEFAULT_OFFLINE_STATUS;
         checkAndLoadParcoursIframe(false);
-      } else if (userInitiated && typeof window.refreshActiveTab === "function") {
-        window.refreshActiveTab(false);
+      } else {
+        stopParcoursPolling();
+        if (userInitiated && typeof window.refreshActiveTab === "function") {
+          window.refreshActiveTab(false);
+        }
       }
     }
 
@@ -374,9 +420,19 @@
 
     initTabInteractions();
 
+    const parcoursLaunchBtn = document.getElementById("parcoursLaunchBtn");
+    if (parcoursLaunchBtn) {
+      parcoursLaunchBtn.addEventListener("click", () => {
+        // Ne pas appeler preventDefault() : laisse le navigateur ouvrir meteotrace://start
+        startParcoursLaunchPolling();
+      });
+    }
     const parcoursRetryBtn = document.getElementById("parcoursRetryBtn");
     if (parcoursRetryBtn) {
-      parcoursRetryBtn.addEventListener("click", () => checkAndLoadParcoursIframe(true));
+      parcoursRetryBtn.addEventListener("click", () => {
+        stopParcoursPolling();
+        checkAndLoadParcoursIframe(true);
+      });
     }
     const parcoursReloadBtn = document.getElementById("parcoursReloadBtn");
     if (parcoursReloadBtn) {
